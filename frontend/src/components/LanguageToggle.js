@@ -28,7 +28,7 @@ export const LanguageToggle = ({ className = "", dark = true }) => {
             className={cn(
               "px-2.5 py-1 text-xs font-semibold rounded-full transition-colors duration-200",
               active
-                ? "bg-ev-gold text-ev-navy900 shadow-sm"
+                ? "bg-ev-gold text-white shadow-sm"
                 : dark ? "text-white/70 hover:text-white" : "text-ev-navy900/60 hover:text-ev-navy900"
             )}
           >

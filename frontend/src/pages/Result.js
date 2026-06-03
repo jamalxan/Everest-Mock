@@ -66,7 +66,7 @@ export default function Result() {
                     <span className="grid place-items-center h-10 w-10 rounded-xl bg-ev-gold/15 text-ev-gold"><Icon className="h-5 w-5" /></span>
                     <span className="text-sm font-medium text-white">{t(`bands.${s.key}`)}</span>
                   </div>
-                  <BandMeter testId={`result-meter-${s.key}`} label={t("dash.overall")} band={s.band} accent="#F4BC3B" />
+                  <BandMeter testId={`result-meter-${s.key}`} label={t("dash.overall")} band={s.band} accent="#E8202A" />
                 </div>
               </Reveal>
             );
@@ -111,7 +111,7 @@ export default function Result() {
 
         <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
           <Button data-testid="result-back-dashboard" variant="outline" onClick={() => navigate("/dashboard")} className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white font-semibold"><ArrowLeft className="mr-1.5 h-4 w-4" /> {t("result.backDashboard")}</Button>
-          <Button data-testid="result-retry" onClick={() => navigate("/test")} className="bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold"><RefreshCw className="mr-1.5 h-4 w-4" /> {t("result.retry")}</Button>
+          <Button data-testid="result-retry" onClick={() => navigate("/test")} className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold"><RefreshCw className="mr-1.5 h-4 w-4" /> {t("result.retry")}</Button>
         </div>
       </div>
       <Footer />

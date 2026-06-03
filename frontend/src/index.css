@@ -5,17 +5,17 @@
 
 @layer base {
   :root {
-    --ev-navy-900: 213 71% 7%;   /* #06101F */
-    --ev-navy-800: 214 69% 14%;  /* #0B1F3A */
-    --ev-navy-700: 216 63% 20%;  /* #122D51 */
-    --ev-blue-500: 219 68% 47%;  /* #2663CA */
-    --ev-ice-100: 214 100% 98%;  /* #F3F8FF */
-    --ev-ice-200: 214 86% 93%;   /* #E1ECFB */
-    --ev-gold: 42 89% 59%;       /* #F4BC3B */
-    --ev-gold-600: 40 76% 49%;   /* #D99A1E */
+    --ev-navy-900: 229 67% 8%;   /* #070B24 */
+    --ev-navy-800: 231 62% 15%;  /* #0F1640 */
+    --ev-navy-700: 234 60% 27%;  /* #1C2570 */
+    --ev-blue-500: 227 66% 52%;  /* #3457D5 */
+    --ev-ice-100: 222 100% 98%;  /* #F4F7FF */
+    --ev-ice-200: 215 80% 94%;   /* #E3ECFC */
+    --ev-gold: 357 80% 52%;      /* #E8202A (brand red) */
+    --ev-gold-600: 355 86% 41%;  /* #C20F1C */
     --ev-emerald: 154 73% 41%;   /* #1DB879 */
-    --ev-slate-500: 214 14% 46%; /* #637185 */
-    --ev-rose: 351 89% 60%;      /* #F43F5E */
+    --ev-slate-500: 222 11% 47%; /* #6B7488 */
+    --ev-rose: 351 95% 71%;      /* #FB7185 */
 
     --background: var(--ev-navy-900);
     --foreground: 0 0% 100%;
@@ -24,25 +24,25 @@
     --popover: var(--ev-navy-800);
     --popover-foreground: 0 0% 100%;
     --primary: var(--ev-gold);
-    --primary-foreground: var(--ev-navy-900);
+    --primary-foreground: 0 0% 100%;
     --secondary: var(--ev-navy-700);
     --secondary-foreground: 0 0% 100%;
     --muted: var(--ev-navy-700);
-    --muted-foreground: 214 20% 70%;
+    --muted-foreground: 222 18% 72%;
     --accent: var(--ev-blue-500);
     --accent-foreground: 0 0% 100%;
     --destructive: var(--ev-rose);
     --destructive-foreground: 0 0% 100%;
-    --border: 216 45% 26%;
-    --input: 216 45% 26%;
+    --border: 230 40% 28%;
+    --input: 230 40% 28%;
     --ring: var(--ev-blue-500);
     --radius: 12px;
 
-    --chart-1: 42 89% 59%;
+    --chart-1: 357 80% 52%;
     --chart-2: 154 73% 41%;
-    --chart-3: 219 68% 47%;
-    --chart-4: 214 86% 93%;
-    --chart-5: 351 89% 60%;
+    --chart-3: 227 66% 52%;
+    --chart-4: 215 80% 94%;
+    --chart-5: 351 95% 71%;
 
     --ev-shadow-1: 0 10px 30px -14px rgba(11,31,58,.35);
     --ev-shadow-2: 0 24px 60px -12px rgba(11,31,58,.32);
@@ -87,16 +87,16 @@
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
   }
   ::selection {
-    background: hsl(var(--ev-gold) / 0.85);
-    color: hsl(var(--ev-navy-900));
+    background: hsl(var(--ev-gold) / 0.9);
+    color: #ffffff;
   }
 }
 
 @layer utilities {
   .ev-aurora {
-    background: radial-gradient(600px 400px at 18% 12%, rgba(38,99,202,0.40), transparent 60%),
-      radial-gradient(520px 380px at 82% 18%, rgba(244,188,59,0.22), transparent 55%),
-      radial-gradient(560px 440px at 60% 88%, rgba(29,184,121,0.18), transparent 60%);
+    background: radial-gradient(600px 400px at 18% 12%, rgba(52,87,213,0.42), transparent 60%),
+      radial-gradient(520px 380px at 82% 18%, rgba(232,32,42,0.20), transparent 55%),
+      radial-gradient(560px 440px at 60% 88%, rgba(52,87,213,0.18), transparent 60%);
   }
 
   .ev-stars {
@@ -123,7 +123,7 @@
   .ev-card-lg { border-radius: 28px; }
   .ev-shadow-2 { box-shadow: var(--ev-shadow-2); }
   .ev-text-gradient {
-    background: linear-gradient(180deg, #F4BC3B 0%, #D99A1E 100%);
+    background: linear-gradient(180deg, #F2434B 0%, #C20F1C 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

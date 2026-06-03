@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 // Animated band meter for results: fills bar + counts up number.
-export const BandMeter = ({ label, band, max = 9, accent = "#F4BC3B", testId }) => {
+export const BandMeter = ({ label, band, max = 9, accent = "#E8202A", testId }) => {
   const ref = useRef(null);
   const [val, setVal] = useState(0);
 

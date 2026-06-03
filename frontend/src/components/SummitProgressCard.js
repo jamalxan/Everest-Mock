@@ -53,7 +53,7 @@ export const SummitProgressCard = () => {
             <span>{t("hero.summitTo")} 7.5</span>
           </div>
           <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: "linear-gradient(90deg,#2663CA,#1DB879,#F4BC3B)" }} />
+            <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: "linear-gradient(90deg,#3457D5,#1DB879,#E8202A)" }} />
           </div>
           <div className="mt-4 grid grid-cols-4 gap-2 text-center">
             {[{ k: "L", v: "8.5" }, { k: "R", v: "7.0" }, { k: "W", v: "7.0" }, { k: "S", v: "7.0" }].map((s) => (

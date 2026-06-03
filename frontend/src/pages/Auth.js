@@ -84,8 +84,8 @@ export default function Auth() {
                 <h1 className="font-display text-2xl text-white text-center">{mode === "login" ? t("auth.loginTab") : t("auth.registerTab")}</h1>
                 <Tabs value={mode} onValueChange={setMode} className="mt-6">
                   <TabsList className="grid grid-cols-2 w-full bg-ev-navy800 border border-white/10">
-                    <TabsTrigger data-testid="auth-tab-login" value="login" className="data-[state=active]:bg-ev-gold data-[state=active]:text-ev-navy900">{t("auth.loginTab")}</TabsTrigger>
-                    <TabsTrigger data-testid="auth-tab-register" value="register" className="data-[state=active]:bg-ev-gold data-[state=active]:text-ev-navy900">{t("auth.registerTab")}</TabsTrigger>
+                    <TabsTrigger data-testid="auth-tab-login" value="login" className="data-[state=active]:bg-ev-gold data-[state=active]:text-white">{t("auth.loginTab")}</TabsTrigger>
+                    <TabsTrigger data-testid="auth-tab-register" value="register" className="data-[state=active]:bg-ev-gold data-[state=active]:text-white">{t("auth.registerTab")}</TabsTrigger>
                   </TabsList>
                 </Tabs>
 
@@ -113,7 +113,7 @@ export default function Auth() {
                       <Input data-testid="auth-confirm" type="password" className="bg-ev-navy800 border-white/15 text-white" />
                     </div>
                   )}
-                  <Button data-testid="auth-submit" type="submit" className="w-full h-11 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">
+                  <Button data-testid="auth-submit" type="submit" className="w-full h-11 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">
                     {mode === "login" ? t("auth.loginBtn") : t("auth.registerBtn")}
                   </Button>
                 </form>
@@ -137,7 +137,7 @@ export default function Auth() {
                     </InputOTPGroup>
                   </InputOTP>
                 </div>
-                <Button data-testid="otp-submit-button" onClick={verify} disabled={otp.length !== 6} className="mt-7 w-full h-11 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold disabled:opacity-40">{t("auth.otpVerify")}</Button>
+                <Button data-testid="otp-submit-button" onClick={verify} disabled={otp.length !== 6} className="mt-7 w-full h-11 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold disabled:opacity-40">{t("auth.otpVerify")}</Button>
                 <button type="button" disabled={resendIn > 0} onClick={() => setResendIn(30)} className="mt-4 text-xs text-white/55 hover:text-white disabled:opacity-50">
                   {resendIn > 0 ? `${t("auth.otpResendIn")} ${resendIn}s` : t("auth.otpResend")}
                 </button>

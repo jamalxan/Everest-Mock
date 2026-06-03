@@ -102,7 +102,7 @@ export default function Admin() {
           <Tabs value={section} onValueChange={(v) => setSection(v)}>
             <TabsList className="bg-ev-navy800 border border-white/10 flex-wrap h-auto">
               {SECTIONS.map((s) => (
-                <TabsTrigger key={s.key} data-testid={`admin-section-${s.key}`} value={s.key} className="data-[state=active]:bg-ev-gold data-[state=active]:text-ev-navy900">
+                <TabsTrigger key={s.key} data-testid={`admin-section-${s.key}`} value={s.key} className="data-[state=active]:bg-ev-gold data-[state=active]:text-white">
                   <s.icon className="h-3.5 w-3.5 mr-1.5" /> {t(`bands.${s.key}`)}
                 </TabsTrigger>
               ))}
@@ -111,7 +111,7 @@ export default function Admin() {
 
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <Button data-testid="admin-add-question-button" className="bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold"><Plus className="mr-1.5 h-4 w-4" /> {t("admin.addQuestion")}</Button>
+              <Button data-testid="admin-add-question-button" className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold"><Plus className="mr-1.5 h-4 w-4" /> {t("admin.addQuestion")}</Button>
             </DialogTrigger>
             <DialogContent className="bg-ev-navy800 border-white/10 text-white max-w-lg max-h-[85vh] overflow-y-auto">
               <DialogHeader>

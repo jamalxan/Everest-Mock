@@ -58,7 +58,7 @@ export default function Landing() {
               <p className="mt-6 max-w-xl text-base sm:text-lg text-white/70 leading-relaxed">{t("hero.lead")}</p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Button data-testid="hero-offline-cta" onClick={() => navigate("/offline")} className="h-12 px-6 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold text-base">
+                <Button data-testid="hero-offline-cta" onClick={() => navigate("/offline")} className="h-12 px-6 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold text-base">
                   {t("hero.ctaOffline")} <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Button>
                 <Button data-testid="hero-online-cta" onClick={() => navigate("/online")} variant="outline" className="h-12 px-6 border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white font-semibold text-base">
@@ -103,7 +103,7 @@ export default function Landing() {
                     <li key={i} className="flex items-center gap-2.5 text-sm text-white/80"><span className="h-1.5 w-1.5 rounded-full bg-ev-gold" /> {f}</li>
                   ))}
                 </ul>
-                <Button data-testid="landing-offline-card-cta" onClick={() => navigate("/offline")} className="mt-7 w-full h-11 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">{t("mock.offCta")} <ArrowRight className="ml-1.5 h-4 w-4" /></Button>
+                <Button data-testid="landing-offline-card-cta" onClick={() => navigate("/offline")} className="mt-7 w-full h-11 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">{t("mock.offCta")} <ArrowRight className="ml-1.5 h-4 w-4" /></Button>
               </div>
             </Reveal>
 
@@ -204,7 +204,7 @@ export default function Landing() {
               <h2 className="font-display text-3xl sm:text-5xl text-white">{t("ctaBand.title")}</h2>
               <p className="mt-4 max-w-xl mx-auto text-white/70">{t("ctaBand.sub")}</p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                <Button data-testid="cta-offline-button" onClick={() => navigate("/offline")} className="h-12 px-6 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">{t("ctaBand.btn1")}</Button>
+                <Button data-testid="cta-offline-button" onClick={() => navigate("/offline")} className="h-12 px-6 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">{t("ctaBand.btn1")}</Button>
                 <Button data-testid="cta-online-button" onClick={() => navigate("/online")} variant="outline" className="h-12 px-6 border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white font-semibold">{t("ctaBand.btn2")}</Button>
               </div>
             </Reveal>

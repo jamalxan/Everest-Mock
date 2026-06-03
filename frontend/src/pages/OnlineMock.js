@@ -30,7 +30,7 @@ export default function OnlineMock() {
           <h1 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl"><Laptop className="inline h-7 w-7 text-ev-gold mr-2" />{t("online.heroTitle")}</h1>
           <p className="mt-3 text-white/65 max-w-xl">{t("online.heroSub")}</p>
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
-            <Button data-testid="online-trial-cta" onClick={() => navigate("/auth")} className="h-12 px-6 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">{t("online.ctaTrial")}</Button>
+            <Button data-testid="online-trial-cta" onClick={() => navigate("/auth")} className="h-12 px-6 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">{t("online.ctaTrial")}</Button>
             <Button data-testid="online-login-cta" onClick={() => navigate("/auth")} variant="outline" className="h-12 px-6 border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white font-semibold">{t("online.ctaLogin")}</Button>
           </div>
         </div>

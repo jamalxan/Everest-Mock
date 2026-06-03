@@ -36,8 +36,8 @@ export default function Dashboard() {
               <h1 className="font-display text-3xl sm:text-4xl">{t("dash.greeting")}, Aziz! <Mountain className="inline h-7 w-7 text-ev-gold" /></h1>
               <p className="mt-2 text-white/65">{t("dash.subtitle")} <span className="text-ev-gold font-semibold">{remaining}</span> {t("dash.subtitle2")}</p>
             </div>
-            <Button data-testid="dashboard-start-new" onClick={() => navigate("/test")} className="h-12 px-6 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">
-              <Play className="mr-1.5 h-4 w-4 fill-ev-navy900" /> {t("dash.startNew")}
+            <Button data-testid="dashboard-start-new" onClick={() => navigate("/test")} className="h-12 px-6 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">
+              <Play className="mr-1.5 h-4 w-4 fill-white" /> {t("dash.startNew")}
             </Button>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function Dashboard() {
                         <div className="font-semibold text-white truncate">{m.title}</div>
                         <div className="text-xs text-white/55">{m.type} · {m.duration}</div>
                       </div>
-                      <Button data-testid={`dashboard-start-${m.id}`} onClick={() => navigate("/test")} className="bg-white/10 text-white hover:bg-ev-gold hover:text-ev-navy900 font-semibold shrink-0">
+                      <Button data-testid={`dashboard-start-${m.id}`} onClick={() => navigate("/test")} className="bg-white/10 text-white hover:bg-ev-gold hover:text-white font-semibold shrink-0">
                         {t("dash.start")} <ChevronRight className="ml-1 h-4 w-4" />
                       </Button>
                     </div>

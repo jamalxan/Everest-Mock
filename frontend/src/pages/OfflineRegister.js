@@ -72,7 +72,7 @@ export default function OfflineRegister() {
                 <React.Fragment key={s}>
                   <div className="flex items-center gap-2">
                     <span className={cn("grid place-items-center h-8 w-8 rounded-full text-sm font-bold transition-colors",
-                      i < step ? "bg-ev-emerald text-white" : i === step ? "bg-ev-gold text-ev-navy900" : "bg-white/10 text-white/50")}>
+                      i < step ? "bg-ev-emerald text-white" : i === step ? "bg-ev-gold text-white" : "bg-white/10 text-white/50")}>
                       {i < step ? <Check className="h-4 w-4" /> : i + 1}
                     </span>
                     <span className={cn("text-sm hidden sm:block", i === step ? "text-white font-semibold" : "text-white/50")}>{s}</span>
@@ -170,7 +170,7 @@ export default function OfflineRegister() {
                     {OFFLINE_TARIFFS.map((tr) => (
                       <button key={tr.id} type="button" data-testid={`offline-tariff-${tr.id}`} onClick={() => set("tariff", tr.id)}
                         className={cn("relative rounded-2xl border p-5 text-left transition-colors", form.tariff === tr.id ? "border-ev-gold bg-ev-gold/10" : "border-white/12 bg-ev-navy900 hover:border-white/30")}>
-                        {tr.popular && <span className="absolute -top-2.5 left-5 inline-flex items-center gap-1 rounded-full bg-ev-gold px-2.5 py-0.5 text-[10px] font-bold text-ev-navy900"><Star className="h-2.5 w-2.5 fill-ev-navy900" />{t("common.popular")}</span>}
+                        {tr.popular && <span className="absolute -top-2.5 left-5 inline-flex items-center gap-1 rounded-full bg-ev-gold px-2.5 py-0.5 text-[10px] font-bold text-white"><Star className="h-2.5 w-2.5 fill-white" />{t("common.popular")}</span>}
                         <div className="flex items-center justify-between">
                           <span className="font-display text-base text-white">{tr.key}</span>
                           {form.tariff === tr.id && <Check className="h-5 w-5 text-ev-gold" />}
@@ -195,7 +195,7 @@ export default function OfflineRegister() {
                     <MessageSquareText className="h-4 w-4 text-ev-gold" /> {t("offline.smsNote")}
                   </div>
                   <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                    <Button data-testid="offline-go-dashboard" onClick={() => navigate("/auth")} className="bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">{t("offline.goDashboard")}</Button>
+                    <Button data-testid="offline-go-dashboard" onClick={() => navigate("/auth")} className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">{t("offline.goDashboard")}</Button>
                   </div>
                 </div>
               )}
@@ -207,7 +207,7 @@ export default function OfflineRegister() {
                     <ChevronLeft className="mr-1 h-4 w-4" /> {t("common.back")}
                   </Button>
                   {step < 2 ? (
-                    <Button data-testid="wizard-next-button" onClick={next} disabled={!canNext()} className="bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold disabled:opacity-40">
+                    <Button data-testid="wizard-next-button" onClick={next} disabled={!canNext()} className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold disabled:opacity-40">
                       {t("common.continue")} <ChevronRight className="ml-1 h-4 w-4" />
                     </Button>
                   ) : (

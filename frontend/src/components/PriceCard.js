@@ -24,8 +24,8 @@ export const PriceCard = ({
       )}
     >
       {popular && (
-        <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-ev-gold px-3 py-1 text-[11px] font-bold text-ev-navy900">
-          <Star className="h-3 w-3 fill-ev-navy900" /> {t("common.popular")}
+        <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-ev-gold px-3 py-1 text-[11px] font-bold text-white">
+          <Star className="h-3 w-3 fill-white" /> {t("common.popular")}
         </span>
       )}
       <div className="flex items-baseline justify-between gap-2">
@@ -63,7 +63,7 @@ export const PriceCard = ({
           className={cn(
             "mt-6 w-full font-semibold",
             popular
-              ? "bg-ev-gold text-ev-navy900 hover:bg-ev-gold600"
+              ? "bg-ev-gold text-white hover:bg-ev-gold600"
               : isLight
                 ? "bg-ev-navy800 text-white hover:bg-ev-navy700"
                 : "bg-white/10 text-white hover:bg-white/20"

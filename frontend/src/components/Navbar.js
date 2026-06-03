@@ -85,7 +85,7 @@ export const Navbar = () => {
             <Button
               data-testid="navbar-register-button"
               onClick={() => go("/offline")}
-              className="hidden sm:inline-flex bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold"
+              className="hidden sm:inline-flex bg-ev-gold text-white hover:bg-ev-gold600 font-semibold"
             >
               {t("nav.register")}
             </Button>
@@ -116,7 +116,7 @@ export const Navbar = () => {
                     <Button onClick={() => go("/auth")} variant="outline" className="w-full border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white">{t("nav.login")}</Button>
                   </SheetClose>
                   <SheetClose asChild>
-                    <Button onClick={() => go("/offline")} className="w-full mt-2 bg-ev-gold text-ev-navy900 hover:bg-ev-gold600 font-semibold">{t("nav.register")}</Button>
+                    <Button onClick={() => go("/offline")} className="w-full mt-2 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">{t("nav.register")}</Button>
                   </SheetClose>
                 </div>
               </SheetContent>
