@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { SummitProgressCard } from "@/components/SummitProgressCard";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/i18n";
-import { TESTIMONIALS } from "@/data/demo";
+import { TESTIMONIALS, OFFLINE_TARIFFS, formatSoum } from "@/data/demo";
 
 const Badge = ({ children }) => (
   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/85 backdrop-blur">
@@ -121,6 +121,50 @@ export default function Landing() {
                 <Button data-testid="landing-online-card-cta" onClick={() => navigate("/online")} className="mt-7 w-full h-11 bg-ev-navy800 text-white hover:bg-ev-navy700 font-semibold">{t("mock.onCta")} <ArrowRight className="ml-1.5 h-4 w-4" /></Button>
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* PACKAGES & PRICING */}
+      <section id="pricing" className="relative py-20 sm:py-24 bg-ev-navy900">
+        <div className="absolute inset-0 ev-aurora opacity-30 pointer-events-none" aria-hidden="true" />
+        <div className="relative ev-container px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center max-w-2xl mx-auto">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ev-gold">{t("mock.offTag")} · {t("nav.prices")}</span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl text-white">{t("offline.packagesHeading")}</h2>
+            <p className="mt-3 text-white/60">{t("offline.packagesSub")}</p>
+          </Reveal>
+
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {OFFLINE_TARIFFS.map((tr, i) => (
+              <Reveal key={tr.id} delay={i * 80} className="h-full">
+                <div className={`group relative flex h-full flex-col rounded-[22px] border p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-ev-hover ${tr.popular ? "border-ev-gold ring-2 ring-ev-gold bg-ev-navy800" : "border-white/10 bg-ev-navy800/70"}`}>
+                  {tr.popular && (
+                    <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-ev-gold px-3 py-1 text-[11px] font-bold text-white">
+                      <Star className="h-3 w-3 fill-white" /> {t("common.popular")}
+                    </span>
+                  )}
+                  <div className="font-display text-xl text-white">{tr.sessions} {t("offline.times")}</div>
+                  <div className="mt-4 flex items-end gap-1.5">
+                    <span className="font-display text-4xl text-ev-gold">{formatSoum(tr.price)}</span>
+                    <span className="text-sm text-white/50 mb-1">{t("common.soum")}</span>
+                  </div>
+                  <div className="mt-1 text-xs text-white/55">{tr.sessions} × {formatSoum(tr.per)} {t("common.soum")} / {t("common.perSession")}</div>
+                  <ul className="mt-5 space-y-2 flex-1 text-sm text-white/70">
+                    <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-ev-emerald" /> {t("mock.offF3")}</li>
+                    <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-ev-emerald" /> {t("mock.offF4")}</li>
+                    <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-ev-emerald" /> {t("mock.offF5")}</li>
+                  </ul>
+                  <Button
+                    data-testid={`landing-package-${tr.id}`}
+                    onClick={() => navigate(`/offline?tariff=${tr.id}`)}
+                    className={`mt-6 w-full font-semibold ${tr.popular ? "bg-ev-gold text-white hover:bg-ev-gold600" : "bg-white/10 text-white hover:bg-ev-gold hover:text-white"}`}
+                  >
+                    {t("offline.select")} <ArrowRight className="ml-1.5 h-4 w-4" />
+                  </Button>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

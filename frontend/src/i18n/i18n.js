@@ -18,7 +18,7 @@ const DICT = {
       offF1: "99.9% real imtihon muhiti", offF2: "3 smena: ertalab / kunduzi / kechqurun", offF3: "Jonli Speaking examiner", offF4: "Computer-based (CD) format", offF5: "Batafsil feedback folder",
       offCta: "Ro'yxatdan o'tish",
       onTag: "ONLINE", onTitle: "Uydan turib mashq", onDesc: "Istalgan vaqtda, AI baholash va bir zumda natija. Ancha arzon.",
-      onF1: "Istalgan vaqt va joydan", onF2: "AI asosida baholash", onF3: "Bir zumda natija", onF4: "Cheksiz mashq imkoniyati", onF5: "Telegram orqali kirish",
+      onF1: "Istalgan vaqt va joydan", onF2: "AI asosida baholash", onF3: "Bir zumda natija", onF4: "Cheksiz mashq imkoniyati", onF5: "Google / Apple orqali kirish",
       onCta: "Testni boshlash"
     },
     bands: { heading: "To'rt bo'lim — to'liq imtihon", listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", lDur: "40 savol / 30 daqiqa", rDur: "3 passage / 60 daqiqa", wDur: "Task 1 + Task 2 / 60 daqiqa", sDur: "3 qism / 11-14 daqiqa" },
@@ -35,6 +35,7 @@ const DICT = {
       morning: "Ertalabki", afternoon: "Kunduzgi", evening: "Kechki",
       cd: "Computer-based (CD)", cdDesc: "Kompyuterda topshiriladi", cefr: "Multi-Level (CEFR)", cefrDesc: "CEFR darajasi bo'yicha",
       tariff: "Tarifni tanlang", tariffNote: "Offline narxlar jonli examiner, joy va feedback folder bilan birga.",
+      times: "martalik", select: "Tanlash", packagesHeading: "Mock paketlari va narxlari", packagesSub: "Ko'proq sessiya — arzonroq narx. O'zingizga mos paketni tanlang.",
       successTitle: "Tabriklaymiz! Ro'yxatdan o'tdingiz", successSub: "Tafsilotlar SMS orqali yuboriladi. Cho'qqiga xush kelibsiz!",
       smsNote: "Imtihondan 24 soat oldin SMS eslatma yuboriladi.",
       summary: "Buyurtma xulosasi", sFormat: "Format", sShift: "Smena", sTariff: "Tarif", sSessions: "Sessiyalar", sTotal: "Jami", sEmpty: "Tanlovlaringiz shu yerda ko'rinadi",
@@ -42,7 +43,7 @@ const DICT = {
     },
     online: {
       breadcrumb: "Online mock", heroTitle: "Online Mock — uydan turib mashq", heroSub: "Istalgan vaqtda, AI baholash bilan bir zumda natija",
-      advHeading: "Online'ning afzalliklari", a1: "Bir zumda natija", a1d: "Test tugashi bilanoq band'ingizni ko'ring.", a2: "AI baholash", a2d: "Writing va Speaking AI tomonidan baholanadi.", a3: "Cheksiz mashq", a3d: "Xohlagancha mock yeching, chegara yo'q.", a4: "Telegram kirish", a4d: "Bir tugma bilan tez kirish.",
+      advHeading: "Online'ning afzalliklari", a1: "Bir zumda natija", a1d: "Test tugashi bilanoq band'ingizni ko'ring.", a2: "AI baholash", a2d: "Writing va Speaking AI tomonidan baholanadi.", a3: "Cheksiz mashq", a3d: "Xohlagancha mock yeching, chegara yo'q.", a4: "Google / Apple kirish", a4d: "Bir tugma bilan tez kirish.",
       priceHeading: "Online narxlar", priceSub: "Offline'dan ancha arzon — joy va examiner harajati yo'q",
       single: "Single Test", singleD: "1 to'liq online mock", weekly: "Weekly Pass", weeklyD: "7 kun cheksiz mock", monthly: "Monthly Pass", monthlyD: "30 kun cheksiz + AI feedback", trial: "Free Trial", trialD: "1 bo'lim bepul sinab ko'rish",
       ctaTrial: "Bepul sinab ko'rish", ctaLogin: "Login / Ro'yxat"
@@ -51,7 +52,7 @@ const DICT = {
       leftTitle: "Uydan turib cho'qqiga qadam tashlang", leftSub: "Online platformaga kiring va cheksiz mashq qiling.",
       adv1: "Cheksiz online mock", adv2: "AI feedback va tahlil", adv3: "Progress tracking",
       loginTab: "Kirish", registerTab: "Ro'yxat", emailOrPhone: "Email yoki telefon", password: "Parol", confirmPassword: "Parolni tasdiqlang", name: "To'liq ism",
-      loginBtn: "Kirish", registerBtn: "Ro'yxatdan o'tish", or: "yoki", telegram: "Telegram orqali kirish", backHome: "Bosh sahifaga qaytish",
+      loginBtn: "Kirish", registerBtn: "Ro'yxatdan o'tish", or: "yoki", google: "Google orqali kirish", apple: "Apple orqali kirish", backHome: "Bosh sahifaga qaytish",
       otpTitle: "Tasdiqlash kodi", otpSub: "raqamiga yuborilgan 6 xonali kodni kiriting", otpVerify: "Tasdiqlash", otpResend: "Kodni qayta yuborish", otpResendIn: "Qayta yuborish", forgot: "Parolni unutdingizmi?"
     },
     dash: {
@@ -93,7 +94,7 @@ const DICT = {
       offF1: "99.9% реальная среда экзамена", offF2: "3 смены: утро / день / вечер", offF3: "Живой Speaking экзаменатор", offF4: "Формат Computer-based (CD)", offF5: "Подробная папка фидбека",
       offCta: "Регистрация",
       onTag: "ОНЛАЙН", onTitle: "Практика из дома", onDesc: "В любое время, AI оценка и мгновенный результат. Намного дешевле.",
-      onF1: "В любое время и место", onF2: "Оценка на основе AI", onF3: "Мгновенный результат", onF4: "Безлимитная практика", onF5: "Вход через Telegram",
+      onF1: "В любое время и место", onF2: "Оценка на основе AI", onF3: "Мгновенный результат", onF4: "Безлимитная практика", onF5: "Вход через Google / Apple",
       onCta: "Начать тест"
     },
     bands: { heading: "Четыре секции — полный экзамен", listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", lDur: "40 вопросов / 30 минут", rDur: "3 passage / 60 минут", wDur: "Task 1 + Task 2 / 60 минут", sDur: "3 части / 11-14 минут" },
@@ -109,6 +110,7 @@ const DICT = {
       morning: "Утренняя", afternoon: "Дневная", evening: "Вечерняя",
       cd: "Computer-based (CD)", cdDesc: "Сдаётся на компьютере", cefr: "Multi-Level (CEFR)", cefrDesc: "По уровню CEFR",
       tariff: "Выберите тариф", tariffNote: "Офлайн цены включают живого экзаменатора, место и папку фидбека.",
+      times: "раз", select: "Выбрать", packagesHeading: "Пакеты mock и цены", packagesSub: "Больше сессий — ниже цена. Выберите подходящий пакет.",
       successTitle: "Поздравляем! Вы зарегистрированы", successSub: "Детали будут отправлены по SMS. Добро пожаловать на вершину!",
       smsNote: "SMS-напоминание придёт за 24 часа до экзамена.",
       summary: "Сводка заказа", sFormat: "Формат", sShift: "Смена", sTariff: "Тариф", sSessions: "Сессии", sTotal: "Итого", sEmpty: "Ваш выбор появится здесь",
@@ -116,7 +118,7 @@ const DICT = {
     },
     online: {
       breadcrumb: "Онлайн mock", heroTitle: "Онлайн Mock — практика из дома", heroSub: "В любое время, мгновенный результат с AI оценкой",
-      advHeading: "Преимущества онлайн", a1: "Мгновенный результат", a1d: "Узнайте балл сразу после теста.", a2: "AI оценка", a2d: "Writing и Speaking оцениваются AI.", a3: "Безлимитная практика", a3d: "Решайте mock сколько угодно.", a4: "Вход Telegram", a4d: "Быстрый вход в один клик.",
+      advHeading: "Преимущества онлайн", a1: "Мгновенный результат", a1d: "Узнайте балл сразу после теста.", a2: "AI оценка", a2d: "Writing и Speaking оцениваются AI.", a3: "Безлимитная практика", a3d: "Решайте mock сколько угодно.", a4: "Вход Google / Apple", a4d: "Быстрый вход в один клик.",
       priceHeading: "Онлайн цены", priceSub: "Намного дешевле офлайн — нет затрат на место и экзаменатора",
       single: "Single Test", singleD: "1 полный онлайн mock", weekly: "Weekly Pass", weeklyD: "7 дней безлимит", monthly: "Monthly Pass", monthlyD: "30 дней безлимит + AI фидбек", trial: "Free Trial", trialD: "1 секция бесплатно",
       ctaTrial: "Попробовать бесплатно", ctaLogin: "Вход / Регистрация"
@@ -125,7 +127,7 @@ const DICT = {
       leftTitle: "Шагните к вершине из дома", leftSub: "Войдите на онлайн платформу и тренируйтесь без ограничений.",
       adv1: "Безлимитные онлайн mock", adv2: "AI фидбек и анализ", adv3: "Отслеживание прогресса",
       loginTab: "Вход", registerTab: "Регистрация", emailOrPhone: "Email или телефон", password: "Пароль", confirmPassword: "Подтвердите пароль", name: "Полное имя",
-      loginBtn: "Войти", registerBtn: "Зарегистрироваться", or: "или", telegram: "Войти через Telegram", backHome: "Вернуться на главную",
+      loginBtn: "Войти", registerBtn: "Зарегистрироваться", or: "или", google: "Войти через Google", apple: "Войти через Apple", backHome: "Вернуться на главную",
       otpTitle: "Код подтверждения", otpSub: "Введите 6-значный код, отправленный на", otpVerify: "Подтвердить", otpResend: "Отправить код снова", otpResendIn: "Повторить через", forgot: "Забыли пароль?"
     },
     dash: {
@@ -167,7 +169,7 @@ const DICT = {
       offF1: "99.9% real exam environment", offF2: "3 shifts: morning / afternoon / evening", offF3: "Live Speaking examiner", offF4: "Computer-based (CD) format", offF5: "Detailed feedback folder",
       offCta: "Register",
       onTag: "ONLINE", onTitle: "Practice from home", onDesc: "Anytime, AI scoring and instant results. Much cheaper.",
-      onF1: "Anytime, anywhere", onF2: "AI-based scoring", onF3: "Instant results", onF4: "Unlimited practice", onF5: "Login via Telegram",
+      onF1: "Anytime, anywhere", onF2: "AI-based scoring", onF3: "Instant results", onF4: "Unlimited practice", onF5: "Login with Google / Apple",
       onCta: "Start test"
     },
     bands: { heading: "Four sections — a full exam", listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", lDur: "40 questions / 30 min", rDur: "3 passages / 60 min", wDur: "Task 1 + Task 2 / 60 min", sDur: "3 parts / 11-14 min" },
@@ -183,6 +185,7 @@ const DICT = {
       morning: "Morning", afternoon: "Afternoon", evening: "Evening",
       cd: "Computer-based (CD)", cdDesc: "Taken on a computer", cefr: "Multi-Level (CEFR)", cefrDesc: "By CEFR level",
       tariff: "Choose a tariff", tariffNote: "Offline prices include a live examiner, venue and feedback folder.",
+      times: "× Session", select: "Select", packagesHeading: "Mock packages & pricing", packagesSub: "More sessions — lower price. Pick the package that fits you.",
       successTitle: "Congratulations! You're registered", successSub: "Details will be sent via SMS. Welcome to the summit!",
       smsNote: "An SMS reminder is sent 24 hours before the exam.",
       summary: "Order summary", sFormat: "Format", sShift: "Shift", sTariff: "Tariff", sSessions: "Sessions", sTotal: "Total", sEmpty: "Your selections will appear here",
@@ -190,7 +193,7 @@ const DICT = {
     },
     online: {
       breadcrumb: "Online mock", heroTitle: "Online Mock — practice from home", heroSub: "Anytime, instant results with AI scoring",
-      advHeading: "Online advantages", a1: "Instant results", a1d: "See your band right after the test.", a2: "AI scoring", a2d: "Writing and Speaking scored by AI.", a3: "Unlimited practice", a3d: "Take as many mocks as you want.", a4: "Telegram login", a4d: "Fast one-click access.",
+      advHeading: "Online advantages", a1: "Instant results", a1d: "See your band right after the test.", a2: "AI scoring", a2d: "Writing and Speaking scored by AI.", a3: "Unlimited practice", a3d: "Take as many mocks as you want.", a4: "Google / Apple login", a4d: "Fast one-click access.",
       priceHeading: "Online pricing", priceSub: "Much cheaper than offline — no venue or examiner costs",
       single: "Single Test", singleD: "1 full online mock", weekly: "Weekly Pass", weeklyD: "7 days unlimited", monthly: "Monthly Pass", monthlyD: "30 days unlimited + AI feedback", trial: "Free Trial", trialD: "Try 1 section free",
       ctaTrial: "Try for free", ctaLogin: "Login / Register"
@@ -199,7 +202,7 @@ const DICT = {
       leftTitle: "Step toward the summit from home", leftSub: "Log in to the online platform and practice without limits.",
       adv1: "Unlimited online mocks", adv2: "AI feedback and analysis", adv3: "Progress tracking",
       loginTab: "Login", registerTab: "Register", emailOrPhone: "Email or phone", password: "Password", confirmPassword: "Confirm password", name: "Full name",
-      loginBtn: "Login", registerBtn: "Register", or: "or", telegram: "Login via Telegram", backHome: "Back to home",
+      loginBtn: "Login", registerBtn: "Register", or: "or", google: "Continue with Google", apple: "Continue with Apple", backHome: "Back to home",
       otpTitle: "Verification code", otpSub: "Enter the 6-digit code sent to", otpVerify: "Verify", otpResend: "Resend code", otpResendIn: "Resend in", forgot: "Forgot password?"
     },
     dash: {

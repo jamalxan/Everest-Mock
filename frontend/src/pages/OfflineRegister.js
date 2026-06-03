@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { format } from "date-fns";
 import { Check, ChevronRight, ChevronLeft, CalendarIcon, Sunrise, Sun, Sunset, Laptop, GraduationCap, Building2, PartyPopper, MessageSquareText, Star } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -13,18 +13,28 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Progress } from "@/components/ui/progress";
 import { useI18n } from "@/i18n/i18n";
-import { LOCATIONS, LEVELS, OFFLINE_TARIFFS, formatSoum } from "@/data/demo";
+import { LOCATIONS, OFFLINE_TARIFFS, formatSoum } from "@/data/demo";
 import { cn } from "@/lib/utils";
 
 export default function OfflineRegister() {
   const { t } = useI18n();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
-    firstName: "", lastName: "", phone: "", email: "", level: "",
+    firstName: "", lastName: "", phone: "", email: "",
     location: "", date: null, shift: "", format: "", tariff: "",
   });
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+
+  useEffect(() => {
+    const pre = searchParams.get("tariff");
+    if (pre && OFFLINE_TARIFFS.some((x) => x.id === pre)) {
+      setForm((f) => ({ ...f, tariff: pre }));
+    }
+  }, [searchParams]);
+
+  const tariffName = (tr) => `${tr.sessions} ${t("offline.times")}`;
 
   const steps = [t("offline.step1"), t("offline.step2"), t("offline.step3"), t("offline.step4")];
   const shifts = [
@@ -96,14 +106,8 @@ export default function OfflineRegister() {
                   <Field label={t("offline.phone")}>
                     <Input data-testid="offline-phone" placeholder="+998 90 123 45 67" value={form.phone} onChange={(e) => set("phone", e.target.value)} className="bg-ev-navy900 border-white/15 text-white" />
                   </Field>
-                  <Field label={t("offline.email")}>
+                  <Field label={t("offline.email")} full>
                     <Input data-testid="offline-email" type="email" value={form.email} onChange={(e) => set("email", e.target.value)} className="bg-ev-navy900 border-white/15 text-white" />
-                  </Field>
-                  <Field label={t("offline.level")} full>
-                    <Select value={form.level} onValueChange={(v) => set("level", v)}>
-                      <SelectTrigger data-testid="offline-level" className="bg-ev-navy900 border-white/15 text-white"><SelectValue placeholder={t("offline.levelPh")} /></SelectTrigger>
-                      <SelectContent>{LEVELS.map((l) => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent>
-                    </Select>
                   </Field>
                 </div>
               )}
@@ -172,7 +176,7 @@ export default function OfflineRegister() {
                         className={cn("relative rounded-2xl border p-5 text-left transition-colors", form.tariff === tr.id ? "border-ev-gold bg-ev-gold/10" : "border-white/12 bg-ev-navy900 hover:border-white/30")}>
                         {tr.popular && <span className="absolute -top-2.5 left-5 inline-flex items-center gap-1 rounded-full bg-ev-gold px-2.5 py-0.5 text-[10px] font-bold text-white"><Star className="h-2.5 w-2.5 fill-white" />{t("common.popular")}</span>}
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-base text-white">{tr.key}</span>
+                          <span className="font-display text-base text-white">{tariffName(tr)}</span>
                           {form.tariff === tr.id && <Check className="h-5 w-5 text-ev-gold" />}
                         </div>
                         <div className="mt-2 font-display text-2xl text-ev-gold">{formatSoum(tr.price)} <span className="text-xs text-white/50 font-sans">{t("common.soum")}</span></div>
@@ -228,7 +232,7 @@ export default function OfflineRegister() {
                 <Row label={t("offline.sFormat")} value={selectedFormat?.label} />
                 <Row label={t("offline.sShift")} value={selectedShift ? `${selectedShift.label} (${selectedShift.time})` : null} />
                 <Row label={t("offline.location")} value={form.location} />
-                <Row label={t("offline.sTariff")} value={selectedTariff?.key} />
+                <Row label={t("offline.sTariff")} value={selectedTariff ? tariffName(selectedTariff) : null} />
                 <Row label={t("offline.sSessions")} value={selectedTariff ? String(selectedTariff.sessions) : null} />
               </div>
               {!selectedTariff && !form.format && (

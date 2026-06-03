@@ -24,7 +24,7 @@ export const Navbar = () => {
   const links = [
     { to: "/", label: t("nav.home") },
     { to: "/#exam-types", label: t("nav.examTypes") },
-    { to: "/offline", label: t("nav.prices") },
+    { to: "/#pricing", label: t("nav.prices") },
     { to: "/online", label: t("nav.online") },
     { to: "/result", label: t("nav.sample") },
   ];
