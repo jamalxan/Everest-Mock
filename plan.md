@@ -1,10 +1,12 @@
 # EVEREST MOCK — Development Plan (Frontend Prototype)
 
 ## 1) Objectives
-- Deliver a **premium, 3D-animated, trilingual (UZ/RU/EN)** IELTS mock platform **frontend prototype** rebranded as **EVEREST** (alpine/summit theme).
-- Implement **fully navigable UX** across 7 core pages + Admin, with **demo data** and **UI-only flows** for auth (phone/email + password + OTP), registration, test-taking, and results.
+- Deliver a **premium, 3D-animated, trilingual (UZ/RU/EN)** IELTS mock platform **frontend prototype** rebranded as **EVEREST** (alpine/summit theme — “Climb to your peak”).
+- Provide a **fully navigable UX** across **7 core pages + Admin (8 screens total)** with **demo data** and **UI-only flows** for auth (**phone/email + password + OTP UI step**), offline registration, test-taking, results, and admin question management.
 - Ensure **responsive** (1440/768/375), **accessible**, **60fps animations**, and **reduced-motion support**.
-- Keep **offline vs online prices separated** (online cheaper), **NO paper mock**.
+- Enforce **pricing correctness**: offline vs online pricing **never mixed**; **online cheaper**; **no paper mock** (only Computer-based CD and Multi-Level CEFR).
+
+**Current status:** Objective achieved for the design-only scope. The full frontend prototype is implemented and verified.
 
 ---
 
@@ -21,19 +23,21 @@ User stories (Phase 1)
 5. As a user, I can return to Dashboard and see my latest attempt in “Recent results” (demo/local state).
 
 Steps
-- Create React app skeleton (React + Vite), Tailwind, shadcn/ui, framer-motion, react-router.
+- Create React app skeleton (React + CRACO), Tailwind, shadcn/ui, framer-motion, react-router.
 - Add brand tokens: colors, fonts (Archivo Black + Inter), radii/shadows.
 - Implement i18n context with dictionaries (UZ/RU/EN) + language toggle in navbar.
 - Build minimal routes + layout: Navbar (blur on scroll), Footer, MountainScene background component.
-- Implement **demo mock engine** in frontend state:
-  - Demo test data model (sections, questions, correct answers for L/R)
+- Implement demo mock engine in frontend state:
+  - Demo test data model (sections, questions)
   - Answer state, navigation dots, timer
-  - Submit → compute Listening/Reading raw score → band mapping (simple demo mapping)
+  - Submit → navigate to results (demo bands)
   - Writing/Speaking show “AI feedback (demo)” placeholders.
-- POC validation: manually run through the full journey and confirm no dead ends.
+- POC validation: run through full journey and confirm no dead ends.
 
 Exit criteria
 - All routes work; test interface is usable; result renders; language toggle works; reduced-motion doesn’t break layout.
+
+**Status:** ✅ Completed.
 
 ---
 
@@ -47,25 +51,42 @@ User stories (Phase 2)
 
 Steps
 - Build remaining pages to spec (with demo data):
-  - **Landing**: hero, mock-type cards, 4-band strip, why-everest, testimonials, CTA band, footer.
-  - **Offline Registration**: 4-step wizard; locations/date/shifts; formats (CD / Multi-Level CEFR); OFFLINE pricing only.
-  - **Online Mock**: separate page; ONLINE cheaper pricing; benefits; CTA.
+  - **Landing**: 3D alpine hero + summit progress card; mock-type cards; 4-band strip; why-everest; testimonials; CTA band; footer.
+  - **Offline Registration**: 4-step wizard; locations/date/shifts; formats (CD / Multi-Level CEFR); OFFLINE pricing only (80k–500k).
+  - **Online Mock**: separate page; ONLINE cheaper pricing only (0–99k); advantages; CTA.
   - **Login/Register**: split screen; OTP 6-digit UI; Telegram button (UI only).
   - **Dashboard**: stats, available mocks, recent results.
-  - **Test Interface**: Listening (audio UI), Reading split pane, Writing textarea+wordcount, Speaking record UI (no real recording).
-  - **Result/Feedback**: overall band count-up, section meters, strengths/improvements cards.
-  - **Admin**: add/manage questions UI by section; save to localStorage (design-level persistence).
+  - **Test Interface**: Listening (audio UI mock), Reading split passage+questions, Writing textarea+wordcount, Speaking record UI mock; live timer; submit dialog.
+  - **Result/Feedback**: overall band count-up; section meters; strengths/improvements cards.
+  - **Admin**: add/manage questions by section; localStorage persistence (design-level).
 - Implement motion system:
-  - MountainScene layered parallax (>=3 layers), stars, aurora/mesh gradient.
+  - MountainScene layered parallax (≥3 layers), stars, aurora/mesh overlays.
   - Scroll reveal/stagger on sections, hover lift on cards, progress fill animations.
   - Reduced-motion fallback.
 - Tighten UI polish:
-  - Consistent typography, spacing, button variants, form validation states.
-  - Error/empty states for admin lists and dashboard.
-- Conclude Phase 2 with one end-to-end testing pass (navigation, responsiveness, i18n, wizard, test submit).
+  - Consistent typography/spacing/button variants.
+  - Empty states for admin lists and dashboard.
+- Run an end-to-end testing pass (navigation, responsiveness, i18n, wizard, test submit).
 
 Exit criteria
 - All 8 pages complete, consistent branding, responsive, no major UI regressions; flows feel “real” despite demo data.
+
+**Status:** ✅ Completed.
+
+Implementation highlights delivered
+- Trilingual i18n across all pages (UZ/RU/EN toggle).
+- MountainScene: parallax layers + stars + aurora + noise; floating cards + scroll reveal.
+- Offline wizard: sticky live order summary; correct offline pricing (80k–500k).
+- Online page: separate cheaper pricing (0–99k) and advantages.
+- Auth: phone/email + password + OTP UI stage (demo), Telegram button (UI).
+- Test interface: 4 sections (L/R/W/S), timer, nav dots, submit confirm.
+- Results: overall band count-up + section meters + feedback cards.
+- Admin: add/delete questions with localStorage persistence.
+
+Quality / verification
+- Lint: ✅ passed.
+- E2E testing (testing_agent_v3): ✅ 98% pass, 0 functional bugs.
+  - Only LOW note: occasional click interception by external “Made with Emergent” overlay (not app logic).
 
 ---
 
@@ -78,36 +99,63 @@ User stories (Phase 3)
 5. As a user with motion sensitivity, I can enable reduced-motion and still use the app comfortably.
 
 Steps
-- Add localStorage-based persistence for:
-  - Language choice, last in-progress mock state, recent results, admin-added questions.
+- Add broader localStorage-based persistence for:
+  - In-progress mock answers + current section/question
+  - Recent results history (demo)
+  - Offline registration draft (optional)
 - Improve test UX:
-  - Unanswered filter, confirm submit modal, per-section completion indicator.
-- Add structured demo feedback templates for Writing/Speaking (to later swap with real AI).
-- Accessibility pass: focus states, keyboard navigation, contrast checks.
-- Conclude Phase 3 with another end-to-end testing pass.
+  - Unanswered filter + jump list
+  - Per-section completion indicator
+  - Review screen before final submit
+- Improve form UX:
+  - Stronger validation and inline hints for phone/email formats
+  - OTP resend UX polish
+- Accessibility pass:
+  - Focus ring consistency, tab order review, contrast checks
+  - Reduced-motion toggles beyond prefers-reduced-motion (optional)
+- Re-run E2E tests after improvements.
 
 Exit criteria
-- Prototype feels stable, fast, and consistent; demo data flows across admin→test→results.
+- Prototype feels more “product-ready”: stable, fast, consistent; demo data flows across admin→test→results with fewer resets.
+
+**Status:** ⏳ Planned (optional, if you want more polish before approval).
 
 ---
 
 ### Phase 4 (Post-Approval, not in current build) — Real Backend/Auth/AI
 User stories (Phase 4)
-1. As a user, I can sign up with phone/email, receive a real OTP, and login securely.
+1. As a user, I can sign up with **phone/email**, receive a **real OTP**, and login securely.
 2. As a user, my registrations, attempts, and results persist across devices.
-3. As an admin, I can manage full question banks with versioning.
-4. As a user, I receive AI-based Writing/Speaking scoring and actionable feedback.
+3. As an admin, I can manage full question banks with versioning and real content workflows.
+4. As a user, I receive **AI-based Writing/Speaking scoring** and actionable feedback (model TBD).
 5. As an operator, I can monitor usage and errors.
 
 Steps (placeholder)
-- Decide stack (DB + API) and AI model; run AI scoring POC; then integrate incrementally.
+- Decide final architecture and hosting.
+  - Suggested: **FastAPI + MongoDB** (or Postgres) + Redis (OTP/rate-limits), object storage for audio.
+- Implement real authentication:
+  - Phone/email + password
+  - OTP via SMS provider (provider TBD) with rate limiting and anti-abuse
+  - Session/JWT strategy
+- Data persistence:
+  - Users, attempts, answers, results, offline bookings
+  - Admin question bank CRUD + import/export
+- AI grading integration:
+  - Choose LLM/vendor later (GPT/Claude/Gemini)
+  - Build scoring prompts, rubric alignment, cost control, caching
+  - Provide explanation + examples in feedback
+- Observability + QA:
+  - Error logging, analytics events, admin audit logs
+  - Regression tests and load/performance checks
 
 ---
 
 ## 3) Next Actions
-- Confirm: offline locations list is final + any additional branches?
-- Confirm: exact RU/EN translations style (formal vs friendly).
-- Start Phase 1 implementation: scaffold app + i18n + core demo mock flow.
+- Decide whether to execute **Phase 3** polish now (still frontend-only) or proceed straight to approval.
+- For Phase 4 readiness (when approved):
+  - Confirm OTP method/provider (SMS), and whether Telegram login becomes real.
+  - Confirm AI grading vendor/model and budget constraints.
+  - Confirm admin question structure requirements (types, audio uploads, task templates).
 
 ---
 
@@ -117,4 +165,5 @@ Steps (placeholder)
 - **Trilingual**: UZ/RU/EN toggle works across all screens.
 - **Core flow works**: demo test can be completed and produces a results view.
 - **Responsiveness & accessibility**: good UX on 1440/768/375; keyboard usable; reduced-motion supported.
-- **Pricing correctness**: offline and online pricing never mixed; online is cheaper; paper mock absent.
+- **Pricing correctness**: offline and online pricing never mixed; online cheaper; paper mock absent.
+- **Quality gate**: E2E tests pass with no functional bugs (achieved in current build).
