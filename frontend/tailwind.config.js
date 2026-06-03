@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ["'Archivo Black'", "Inter", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
@@ -46,6 +50,19 @@ module.exports = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        ev: {
+          navy900: '#06101F',
+          navy800: '#0B1F3A',
+          navy700: '#122D51',
+          blue: '#2663CA',
+          ice100: '#F3F8FF',
+          ice200: '#E1ECFB',
+          gold: '#F4BC3B',
+          gold600: '#D99A1E',
+          emerald: '#1DB879',
+          slate: '#637185',
+          rose: '#F43F5E'
+        },
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
@@ -54,22 +71,19 @@ module.exports = {
           '5': 'hsl(var(--chart-5))'
         }
       },
+      boxShadow: {
+        'ev-1': '0 10px 30px -14px rgba(11,31,58,.35)',
+        'ev-2': '0 24px 60px -12px rgba(11,31,58,.32)',
+        'ev-hover': '0 28px 70px -18px rgba(11,31,58,.45)'
+      },
       keyframes: {
         'accordion-down': {
-          from: {
-            height: '0'
-          },
-          to: {
-            height: 'var(--radix-accordion-content-height)'
-          }
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' }
         },
         'accordion-up': {
-          from: {
-            height: 'var(--radix-accordion-content-height)'
-          },
-          to: {
-            height: '0'
-          }
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' }
         }
       },
       animation: {

@@ -1,0 +1,50 @@
+[
+  {
+    "content": "Foundation: design tokens, i18n context (UZ/RU/EN), demo data",
+    "status": "completed"
+  },
+  {
+    "content": "Core components: MountainScene, Reveal, LanguageToggle, Navbar, Footer, SummitProgressCard, PriceCard, BandMeter, StatCard",
+    "status": "completed"
+  },
+  {
+    "content": "Landing page",
+    "status": "completed"
+  },
+  {
+    "content": "Offline Mock Registration (4-step wizard + sticky summary)",
+    "status": "completed"
+  },
+  {
+    "content": "Online Mock page",
+    "status": "completed"
+  },
+  {
+    "content": "Login/Register (split screen, OTP, Telegram)",
+    "status": "completed"
+  },
+  {
+    "content": "Dashboard",
+    "status": "completed"
+  },
+  {
+    "content": "Test Interface (CD IELTS-like)",
+    "status": "completed"
+  },
+  {
+    "content": "Result/Feedback",
+    "status": "completed"
+  },
+  {
+    "content": "Admin page",
+    "status": "completed"
+  },
+  {
+    "content": "Wire App.js routes + providers, lint, screenshot verify",
+    "status": "completed"
+  },
+  {
+    "content": "End-to-end testing with testing_agent_v3",
+    "status": "in_progress"
+  }
+]
