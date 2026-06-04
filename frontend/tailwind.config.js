@@ -51,9 +51,9 @@ module.exports = {
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         ev: {
-          navy900: '#070B24',
-          navy800: '#0F1640',
-          navy700: '#1C2570',
+          navy900: '#0C1233',
+          navy800: '#18205A',
+          navy700: '#2A3488',
           blue: '#3457D5',
           ice100: '#F4F7FF',
           ice200: '#E3ECFC',

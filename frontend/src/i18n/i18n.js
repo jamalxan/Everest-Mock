@@ -29,7 +29,7 @@ const DICT = {
     ,
     offline: {
       breadcrumb: "Offline mock", heroTitle: "Offline Mock'ga yozilish", heroSub: "Markazda haqiqiy imtihon muhitida o'zingizni sinang",
-      step1: "Shaxsiy", step2: "Sessiya", step3: "Tarif", step4: "Tasdiq",
+      step1: "Shaxsiy", step2: "Sessiya", step3: "Tarif", stepPay: "To'lov", step4: "Tasdiq",
       firstName: "Ism", lastName: "Familiya", phone: "Telefon raqam", email: "Email", level: "Hozirgi darajangiz", levelPh: "Darajani tanlang",
       location: "Manzil", locationPh: "Filialni tanlang", date: "Sana", datePh: "Sanani tanlang", shift: "Smena", format: "Format",
       morning: "Ertalabki", afternoon: "Kunduzgi", evening: "Kechki",
@@ -39,7 +39,21 @@ const DICT = {
       successTitle: "Tabriklaymiz! Ro'yxatdan o'tdingiz", successSub: "Tafsilotlar SMS orqali yuboriladi. Cho'qqiga xush kelibsiz!",
       smsNote: "Imtihondan 24 soat oldin SMS eslatma yuboriladi.",
       summary: "Buyurtma xulosasi", sFormat: "Format", sShift: "Smena", sTariff: "Tarif", sSessions: "Sessiyalar", sTotal: "Jami", sEmpty: "Tanlovlaringiz shu yerda ko'rinadi",
+      sPayment: "To'lov usuli", sSeats: "Bo'sh joy", sPaid: "To'landi",
       confirmBtn: "Tasdiqlash va yozilish", goDashboard: "Online platformaga o'tish"
+    },
+    seats: {
+      available: "Joy bor", limited: "Kam qoldi", full: "To'ldi",
+      left: "joy qoldi", of: "dan", checking: "Joylar tekshirilmoqda...",
+      pickFirst: "Bo'sh joylarni ko'rish uchun filial va sanani tanlang",
+      fullNote: "Bu smena to'ldi — boshqa smena yoki sanani tanlang"
+    },
+    pay: {
+      heading: "To'lov usulini tanlang", sub: "Xavfsiz to'lov — karta ma'lumotlaringiz saqlanmaydi.",
+      payme: "Karta yoki Payme balansi", click: "Click Evolution / Pass", uzum: "Uzum Bank / nasiya", cash: "Markazda naqd to'lash",
+      payBtn: "To'lash", cashBtn: "Tasdiqlash (joyida to'lov)", processing: "To'lov amalga oshirilmoqda...",
+      redirect: "ga yo'naltirilmoqda...", secured: "256-bit SSL bilan himoyalangan", amount: "To'lov summasi",
+      cashNote: "Imtihon kuni markazda naqd to'laysiz.", choose: "Avval to'lov usulini tanlang"
     },
     online: {
       breadcrumb: "Online mock", heroTitle: "Online Mock — uydan turib mashq", heroSub: "Istalgan vaqtda, AI baholash bilan bir zumda natija",
@@ -63,12 +77,17 @@ const DICT = {
     test: {
       submit: "Topshirish", prev: "Oldingi", next: "Keyingi", question: "Savol", of: "/", words: "so'z", part: "Qism",
       navTitle: "Savollar", confirmSubmit: "Testni topshirasizmi?", confirmSubmitDesc: "Topshirgandan keyin javoblarni o'zgartira olmaysiz.", cancel: "Bekor qilish", yesSubmit: "Ha, topshirish",
-      passage: "Matn", listeningNote: "Audio'ni eshiting va savollarga javob bering", writingNote: "Quyidagi mavzuda insho yozing", speakingNote: "Savolni o'qing va javobingizni yozib oling", record: "Yozib olish", recording: "Yozilmoqda...", stopRecord: "To'xtatish", answered: "javob berildi", playAudio: "Audio'ni ijro etish", pauseAudio: "To'xtatib turish"
+      passage: "Matn", listeningNote: "Audio'ni eshiting va savollarga javob bering", writingNote: "Quyidagi mavzuda insho yozing", speakingNote: "Savolni o'qing va javobingizni yozib oling", record: "Yozib olish", recording: "Yozilmoqda...", stopRecord: "To'xtatish", answered: "javob berildi", playAudio: "Audio'ni ijro etish", pauseAudio: "To'xtatib turish",
+      loading: "Imtihon yuklanmoqda...", errorTitle: "Ulanishda xatolik", errorSub: "Serverга ulanib bo'lmadi. Internetni tekshiring va qayta urinib ko'ring.", retry: "Qayta urinish",
+      sectionLocked: "Bu bo'lim vaqti tugadi — javoblar saqlandi va qulflandi.", audioOnce: "Audio faqat BIR MARTA ijro etiladi. Ortga qaytarib bo'lmaydi.", audioPlayedOnce: "Audio boshlandi — qayta ijro etib bo'lmaydi.",
+      demoMode: "Demo rejimi — server ulanmagan, natija qurilmangizda hisoblanadi."
     },
     result: {
       title: "Mock natijasi", congrats: "Ajoyib natija! Cho'qqiga yaqinlashdingiz.", overall: "Umumiy band", breakdown: "Bo'limlar tahlili",
       feedback: "Batafsil feedback", strengths: "Kuchli tomonlar", improvements: "Yaxshilash kerak",
-      backDashboard: "Kabinetga qaytish", retry: "Yana mashq qilish", academic: "Academic"
+      backDashboard: "Kabinetga qaytish", retry: "Yana mashq qilish", academic: "Academic",
+      analysis: "Javoblar tahlili", pending: "Baholanmoqda", pendingNote: "Writing va Speaking sun'iy intellekt tomonidan baholanmoqda — natija taxminiy.",
+      rawScore: "Xom ball", yourAns: "Sizning javobingiz", correctAns: "To'g'ri javob", correctMark: "To'g'ri", wrongMark: "Noto'g'ri", noAnswer: "Javob yo'q"
     },
     admin: {
       title: "Admin — Savollar boshqaruvi", sub: "Mock savollarini qo'shing va tahrirlang", addQuestion: "Savol qo'shish", section: "Bo'lim",
@@ -104,7 +123,7 @@ const DICT = {
     footer: { desc: "EVEREST Mock — платформа IELTS mock от #1 учебного центра Узбекистана.", platform: "Платформа", everest: "EVEREST", contact: "Контакты", rights: "Все права защищены.", addresses: "в 25+ филиалах" },
     offline: {
       breadcrumb: "Офлайн mock", heroTitle: "Запись на офлайн Mock", heroSub: "Проверьте себя в реальной среде экзамена в центре",
-      step1: "Личное", step2: "Сессия", step3: "Тариф", step4: "Подтверждение",
+      step1: "Личное", step2: "Сессия", step3: "Тариф", stepPay: "Оплата", step4: "Подтверждение",
       firstName: "Имя", lastName: "Фамилия", phone: "Номер телефона", email: "Email", level: "Ваш текущий уровень", levelPh: "Выберите уровень",
       location: "Филиал", locationPh: "Выберите филиал", date: "Дата", datePh: "Выберите дату", shift: "Смена", format: "Формат",
       morning: "Утренняя", afternoon: "Дневная", evening: "Вечерняя",
@@ -114,7 +133,21 @@ const DICT = {
       successTitle: "Поздравляем! Вы зарегистрированы", successSub: "Детали будут отправлены по SMS. Добро пожаловать на вершину!",
       smsNote: "SMS-напоминание придёт за 24 часа до экзамена.",
       summary: "Сводка заказа", sFormat: "Формат", sShift: "Смена", sTariff: "Тариф", sSessions: "Сессии", sTotal: "Итого", sEmpty: "Ваш выбор появится здесь",
+      sPayment: "Способ оплаты", sSeats: "Свободно", sPaid: "Оплачено",
       confirmBtn: "Подтвердить и записаться", goDashboard: "Перейти на онлайн платформу"
+    },
+    seats: {
+      available: "Есть места", limited: "Мало мест", full: "Мест нет",
+      left: "мест свободно", of: "из", checking: "Проверка мест...",
+      pickFirst: "Выберите филиал и дату, чтобы увидеть свободные места",
+      fullNote: "Эта смена заполнена — выберите другую смену или дату"
+    },
+    pay: {
+      heading: "Выберите способ оплаты", sub: "Безопасная оплата — данные карты не сохраняются.",
+      payme: "Карта или баланс Payme", click: "Click Evolution / Pass", uzum: "Uzum Bank / рассрочка", cash: "Наличными в центре",
+      payBtn: "Оплатить", cashBtn: "Подтвердить (оплата на месте)", processing: "Идёт оплата...",
+      redirect: " — переход...", secured: "Защищено 256-bit SSL", amount: "Сумма оплаты",
+      cashNote: "Вы оплатите наличными в центре в день экзамена.", choose: "Сначала выберите способ оплаты"
     },
     online: {
       breadcrumb: "Онлайн mock", heroTitle: "Онлайн Mock — практика из дома", heroSub: "В любое время, мгновенный результат с AI оценкой",
@@ -138,12 +171,17 @@ const DICT = {
     test: {
       submit: "Завершить", prev: "Назад", next: "Далее", question: "Вопрос", of: "/", words: "слов", part: "Часть",
       navTitle: "Вопросы", confirmSubmit: "Завершить тест?", confirmSubmitDesc: "После завершения нельзя изменить ответы.", cancel: "Отмена", yesSubmit: "Да, завершить",
-      passage: "Текст", listeningNote: "Прослушайте аудио и ответьте на вопросы", writingNote: "Напишите эссе на следующую тему", speakingNote: "Прочитайте вопрос и запишите ответ", record: "Записать", recording: "Запись...", stopRecord: "Остановить", answered: "отвечено", playAudio: "Воспроизвести", pauseAudio: "Пауза"
+      passage: "Текст", listeningNote: "Прослушайте аудио и ответьте на вопросы", writingNote: "Напишите эссе на следующую тему", speakingNote: "Прочитайте вопрос и запишите ответ", record: "Записать", recording: "Запись...", stopRecord: "Остановить", answered: "отвечено", playAudio: "Воспроизвести", pauseAudio: "Пауза",
+      loading: "Загрузка экзамена...", errorTitle: "Ошибка подключения", errorSub: "Не удалось подключиться к серверу. Проверьте интернет и повторите.", retry: "Повторить",
+      sectionLocked: "Время этой секции истекло — ответы сохранены и заблокированы.", audioOnce: "Аудио воспроизводится ТОЛЬКО ОДИН РАЗ. Перемотка недоступна.", audioPlayedOnce: "Аудио запущено — повторное воспроизведение недоступно.",
+      demoMode: "Демо-режим — сервер не подключён, результат считается на вашем устройстве."
     },
     result: {
       title: "Результат mock", congrats: "Отличный результат! Вы приблизились к вершине.", overall: "Общий балл", breakdown: "Анализ секций",
       feedback: "Подробный фидбек", strengths: "Сильные стороны", improvements: "Нужно улучшить",
-      backDashboard: "Вернуться в кабинет", retry: "Тренироваться снова", academic: "Academic"
+      backDashboard: "Вернуться в кабинет", retry: "Тренироваться снова", academic: "Academic",
+      analysis: "Анализ ответов", pending: "На проверке", pendingNote: "Writing и Speaking оцениваются ИИ — результат приблизительный.",
+      rawScore: "Сырой балл", yourAns: "Ваш ответ", correctAns: "Правильный ответ", correctMark: "Верно", wrongMark: "Неверно", noAnswer: "Нет ответа"
     },
     admin: {
       title: "Админ — Управление вопросами", sub: "Добавляйте и редактируйте вопросы mock", addQuestion: "Добавить вопрос", section: "Секция",
@@ -179,7 +217,7 @@ const DICT = {
     footer: { desc: "EVEREST Mock — an IELTS mock platform built by Uzbekistan's #1 learning center.", platform: "Platform", everest: "EVEREST", contact: "Contact", rights: "All rights reserved.", addresses: "across 25+ locations" },
     offline: {
       breadcrumb: "Offline mock", heroTitle: "Register for offline Mock", heroSub: "Test yourself in a real exam environment at the center",
-      step1: "Personal", step2: "Session", step3: "Tariff", step4: "Confirm",
+      step1: "Personal", step2: "Session", step3: "Tariff", stepPay: "Payment", step4: "Confirm",
       firstName: "First name", lastName: "Last name", phone: "Phone number", email: "Email", level: "Your current level", levelPh: "Select level",
       location: "Location", locationPh: "Select a branch", date: "Date", datePh: "Pick a date", shift: "Shift", format: "Format",
       morning: "Morning", afternoon: "Afternoon", evening: "Evening",
@@ -189,7 +227,21 @@ const DICT = {
       successTitle: "Congratulations! You're registered", successSub: "Details will be sent via SMS. Welcome to the summit!",
       smsNote: "An SMS reminder is sent 24 hours before the exam.",
       summary: "Order summary", sFormat: "Format", sShift: "Shift", sTariff: "Tariff", sSessions: "Sessions", sTotal: "Total", sEmpty: "Your selections will appear here",
+      sPayment: "Payment method", sSeats: "Seats left", sPaid: "Paid",
       confirmBtn: "Confirm & register", goDashboard: "Go to online platform"
+    },
+    seats: {
+      available: "Seats available", limited: "Few left", full: "Full",
+      left: "seats left", of: "of", checking: "Checking seats...",
+      pickFirst: "Select a branch and date to see available seats",
+      fullNote: "This shift is full — pick another shift or date"
+    },
+    pay: {
+      heading: "Choose a payment method", sub: "Secure payment — your card details are not stored.",
+      payme: "Card or Payme balance", click: "Click Evolution / Pass", uzum: "Uzum Bank / installment", cash: "Pay cash at the center",
+      payBtn: "Pay", cashBtn: "Confirm (pay on site)", processing: "Processing payment...",
+      redirect: " — redirecting...", secured: "Secured with 256-bit SSL", amount: "Amount to pay",
+      cashNote: "You'll pay in cash at the center on exam day.", choose: "Select a payment method first"
     },
     online: {
       breadcrumb: "Online mock", heroTitle: "Online Mock — practice from home", heroSub: "Anytime, instant results with AI scoring",
@@ -213,12 +265,17 @@ const DICT = {
     test: {
       submit: "Submit", prev: "Previous", next: "Next", question: "Question", of: "of", words: "words", part: "Part",
       navTitle: "Questions", confirmSubmit: "Submit the test?", confirmSubmitDesc: "You can't change answers after submitting.", cancel: "Cancel", yesSubmit: "Yes, submit",
-      passage: "Passage", listeningNote: "Listen to the audio and answer the questions", writingNote: "Write an essay on the following topic", speakingNote: "Read the question and record your answer", record: "Record", recording: "Recording...", stopRecord: "Stop", answered: "answered", playAudio: "Play audio", pauseAudio: "Pause"
+      passage: "Passage", listeningNote: "Listen to the audio and answer the questions", writingNote: "Write an essay on the following topic", speakingNote: "Read the question and record your answer", record: "Record", recording: "Recording...", stopRecord: "Stop", answered: "answered", playAudio: "Play audio", pauseAudio: "Pause",
+      loading: "Loading exam...", errorTitle: "Connection error", errorSub: "Couldn't reach the server. Check your internet and try again.", retry: "Retry",
+      sectionLocked: "This section's time is over — your answers are saved and locked.", audioOnce: "The audio plays ONLY ONCE. Rewinding is not allowed.", audioPlayedOnce: "Audio started — it cannot be replayed.",
+      demoMode: "Demo mode — server not connected, scored on your device."
     },
     result: {
       title: "Mock result", congrats: "Great result! You're closer to the summit.", overall: "Overall band", breakdown: "Section breakdown",
       feedback: "Detailed feedback", strengths: "Strengths", improvements: "To improve",
-      backDashboard: "Back to dashboard", retry: "Practice again", academic: "Academic"
+      backDashboard: "Back to dashboard", retry: "Practice again", academic: "Academic",
+      analysis: "Answer analysis", pending: "Pending", pendingNote: "Writing and Speaking are graded by AI — the result is approximate.",
+      rawScore: "Raw score", yourAns: "Your answer", correctAns: "Correct answer", correctMark: "Correct", wrongMark: "Wrong", noAnswer: "No answer"
     },
     admin: {
       title: "Admin — Question management", sub: "Add and edit mock questions", addQuestion: "Add question", section: "Section",

@@ -21,7 +21,36 @@ export const SummitProgressCard = () => {
   const [target, setTarget] = useState(() => load("ev_band_target", 7.5));
   const [display, setDisplay] = useState(target);
   const ref = useRef(null);
+  const tiltRef = useRef(null);
   const mountedRef = useRef(false);
+
+  // Interactive 3D tilt that follows the cursor.
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const card = tiltRef.current;
+    if (reduce || !card) return;
+    let raf = null;
+    const onMove = (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        card.style.transform = `perspective(900px) rotateX(${py * -8}deg) rotateY(${px * 10}deg) translateZ(0)`;
+      });
+    };
+    const reset = () => {
+      if (raf) cancelAnimationFrame(raf);
+      card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+    };
+    card.addEventListener("mousemove", onMove);
+    card.addEventListener("mouseleave", reset);
+    return () => {
+      card.removeEventListener("mousemove", onMove);
+      card.removeEventListener("mouseleave", reset);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   // Persist selections
   useEffect(() => { try { localStorage.setItem("ev_band_start", String(start)); } catch { /* noop */ } }, [start]);
@@ -76,7 +105,7 @@ export const SummitProgressCard = () => {
 
   return (
     <div ref={ref} className="ev-float w-full max-w-sm">
-      <div className="ev-card-lg ev-shadow-2 bg-ev-navy800/90 backdrop-blur-xl border border-white/10 p-6">
+      <div ref={tiltRef} className="ev-card-lg ev-glass ev-shine ev-tilt relative overflow-hidden p-6">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-white/60">{t("hero.summitTitle")}</span>
           <span className={`inline-flex items-center gap-1 text-xs font-semibold ${positive ? "text-ev-emerald" : "text-ev-rose"}`}>

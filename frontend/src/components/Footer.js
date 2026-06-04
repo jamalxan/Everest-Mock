@@ -37,10 +37,26 @@ export const Footer = () => {
           <div>
             <h4 className="font-display text-sm text-white mb-4">{t("footer.contact")}</h4>
             <ul className="space-y-3 text-sm text-white/70">
-              <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-ev-gold" /> {CONTACT.phone}</li>
-              <li className="flex items-center gap-2.5"><Send className="h-4 w-4 text-ev-gold" /> {CONTACT.telegram1}</li>
-              <li className="flex items-center gap-2.5"><Send className="h-4 w-4 text-ev-gold" /> {CONTACT.telegram2}</li>
-              <li className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-ev-gold" /> {t("footer.addresses")}</li>
+              <li>
+                <a href={CONTACT.phoneHref} className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <Phone className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.phone}
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.telegram1Href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <Send className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.telegram1}
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.telegram2Href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <Send className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.telegram2}
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.mapHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <MapPin className="h-4 w-4 text-ev-gold shrink-0" /> {t("footer.addresses")}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

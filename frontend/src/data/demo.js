@@ -50,9 +50,55 @@ export const TESTIMONIALS = [
 
 export const CONTACT = {
   phone: "78 888 80 08",
+  phoneHref: "tel:+998788888008",
   telegram1: "@everestofficial",
+  telegram1Href: "https://t.me/everestofficial",
   telegram2: "@everest_learning_center",
+  telegram2Href: "https://t.me/everest_learning_center",
+  mapHref: "https://www.google.com/maps/search/EVEREST+Learning+Center+Tashkent",
 };
+
+// ---- Payment methods (Uzbekistan) ----
+// Demo only — no real gateway; selecting one simulates a redirect/processing flow.
+export const PAYMENT_METHODS = [
+  { id: "payme", name: "Payme", color: "#27C2D6", short: "P", descKey: "payme" },
+  { id: "click", name: "Click", color: "#00A6E9", short: "C", descKey: "click" },
+  { id: "uzum", name: "Uzum Bank", color: "#7B2FF7", short: "U", descKey: "uzum" },
+  { id: "cash", name: "Cash", color: "#1DB879", short: "₴", descKey: "cash" },
+];
+
+// ---- Offline seat availability (deterministic demo) ----
+// Each branch runs a fixed number of seats per shift. We derive a stable
+// "taken" count from a hash of branch+date+shift so the same selection always
+// shows the same availability (no backend yet).
+export const SEATS_PER_SHIFT = 18;
+
+function hashString(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h << 5) - h + str.charCodeAt(i);
+    h |= 0; // force 32-bit int
+  }
+  return Math.abs(h);
+}
+
+function dateKey(date) {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+// Returns { total, taken, available, status } or null if inputs incomplete.
+export function getSeatAvailability(location, date, shift) {
+  if (!location || !date || !shift) return null;
+  const total = SEATS_PER_SHIFT;
+  const h = hashString(`${location}|${dateKey(date)}|${shift}`);
+  const taken = h % (total + 1); // 0..total
+  const available = Math.max(0, total - taken);
+  let status = "available";
+  if (available <= 0) status = "full";
+  else if (available <= 4) status = "limited";
+  return { total, taken, available, status };
+}
 
 // ---- Demo mock content (test interface) ----
 export const DEMO_MOCK = {

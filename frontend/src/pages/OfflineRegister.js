@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { format } from "date-fns";
-import { Check, ChevronRight, ChevronLeft, CalendarIcon, Sunrise, Sun, Sunset, Laptop, GraduationCap, Building2, PartyPopper, MessageSquareText, Star } from "lucide-react";
+import { Check, ChevronRight, ChevronLeft, CalendarIcon, Sunrise, Sun, Sunset, Laptop, GraduationCap, Building2, PartyPopper, MessageSquareText, Star, Users, ShieldCheck, Loader2, CreditCard, Lock } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MountainScene } from "@/components/MountainScene";
@@ -13,7 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Progress } from "@/components/ui/progress";
 import { useI18n } from "@/i18n/i18n";
-import { LOCATIONS, OFFLINE_TARIFFS, formatSoum } from "@/data/demo";
+import { LOCATIONS, OFFLINE_TARIFFS, PAYMENT_METHODS, formatSoum, getSeatAvailability, SEATS_PER_SHIFT } from "@/data/demo";
 import { cn } from "@/lib/utils";
 
 export default function OfflineRegister() {
@@ -21,9 +21,11 @@ export default function OfflineRegister() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
+  const [paying, setPaying] = useState(false);
+  const [paid, setPaid] = useState(false);
   const [form, setForm] = useState({
     firstName: "", lastName: "", phone: "", email: "",
-    location: "", date: null, shift: "", format: "", tariff: "",
+    location: "", date: null, shift: "", format: "", tariff: "", payment: "",
   });
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -36,7 +38,9 @@ export default function OfflineRegister() {
 
   const tariffName = (tr) => `${tr.sessions} ${t("offline.times")}`;
 
-  const steps = [t("offline.step1"), t("offline.step2"), t("offline.step3"), t("offline.step4")];
+  const steps = [t("offline.step1"), t("offline.step2"), t("offline.step3"), t("offline.stepPay"), t("offline.step4")];
+  const LAST = steps.length - 1; // success step index (4)
+
   const shifts = [
     { id: "morning", label: t("offline.morning"), time: "9:00 – 12:00", icon: Sunrise },
     { id: "afternoon", label: t("offline.afternoon"), time: "14:30 – 17:30", icon: Sun },
@@ -50,16 +54,56 @@ export default function OfflineRegister() {
   const selectedTariff = useMemo(() => OFFLINE_TARIFFS.find((x) => x.id === form.tariff), [form.tariff]);
   const selectedShift = shifts.find((s) => s.id === form.shift);
   const selectedFormat = formats.find((f) => f.id === form.format);
+  const selectedPayment = PAYMENT_METHODS.find((p) => p.id === form.payment);
+
+  // Seat availability per shift for the chosen branch + date.
+  const shiftAvail = useMemo(() => {
+    const map = {};
+    ["morning", "afternoon", "evening"].forEach((id) => {
+      map[id] = getSeatAvailability(form.location, form.date, id);
+    });
+    return map;
+  }, [form.location, form.date]);
+
+  // If the chosen branch/date makes the picked shift full, drop the selection.
+  useEffect(() => {
+    if (form.shift) {
+      const a = getSeatAvailability(form.location, form.date, form.shift);
+      if (a && a.status === "full") set("shift", "");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.location, form.date]);
+
+  const selectedAvail = form.shift ? shiftAvail[form.shift] : null;
 
   const canNext = () => {
     if (step === 0) return form.firstName && form.lastName && form.phone;
-    if (step === 1) return form.location && form.date && form.shift && form.format;
-    if (step === 2) return form.tariff;
+    if (step === 1) {
+      if (!(form.location && form.date && form.shift && form.format)) return false;
+      return !selectedAvail || selectedAvail.status !== "full";
+    }
+    if (step === 2) return Boolean(form.tariff);
     return true;
   };
 
-  const next = () => setStep((s) => Math.min(s + 1, 3));
+  const next = () => setStep((s) => Math.min(s + 1, LAST));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
+
+  // Simulated payment flow (no real gateway yet).
+  const handlePay = () => {
+    if (!form.payment) return;
+    if (form.payment === "cash") {
+      setPaid(false);
+      setStep(LAST);
+      return;
+    }
+    setPaying(true);
+    setTimeout(() => {
+      setPaying(false);
+      setPaid(true);
+      setStep(LAST);
+    }, 1900);
+  };
 
   return (
     <div className="min-h-screen bg-ev-navy900 text-white">
@@ -85,16 +129,16 @@ export default function OfflineRegister() {
                       i < step ? "bg-ev-emerald text-white" : i === step ? "bg-ev-gold text-white" : "bg-white/10 text-white/50")}>
                       {i < step ? <Check className="h-4 w-4" /> : i + 1}
                     </span>
-                    <span className={cn("text-sm hidden sm:block", i === step ? "text-white font-semibold" : "text-white/50")}>{s}</span>
+                    <span className={cn("text-sm hidden md:block", i === step ? "text-white font-semibold" : "text-white/50")}>{s}</span>
                   </div>
                   {i < steps.length - 1 && <div className="flex-1 h-px bg-white/10" />}
                 </React.Fragment>
               ))}
             </div>
-            <Progress value={(step / 3) * 100} className="h-1.5 mb-8 bg-white/10" />
+            <Progress value={(step / LAST) * 100} className="h-1.5 mb-8 bg-white/10" />
 
             <div className="rounded-[24px] border border-white/10 bg-ev-navy800/70 p-6 sm:p-8">
-              {/* STEP 1 */}
+              {/* STEP 1 — PERSONAL */}
               {step === 0 && (
                 <div className="grid sm:grid-cols-2 gap-5">
                   <Field label={t("offline.firstName")}>
@@ -112,7 +156,7 @@ export default function OfflineRegister() {
                 </div>
               )}
 
-              {/* STEP 2 */}
+              {/* STEP 2 — SESSION + SEAT AVAILABILITY */}
               {step === 1 && (
                 <div className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-5">
@@ -137,17 +181,45 @@ export default function OfflineRegister() {
                   </div>
 
                   <div>
-                    <Label className="text-white/80 mb-3 block">{t("offline.shift")}</Label>
-                    <div className="grid sm:grid-cols-3 gap-3">
-                      {shifts.map((s) => (
-                        <button key={s.id} type="button" data-testid={`offline-shift-${s.id}`} onClick={() => set("shift", s.id)}
-                          className={cn("rounded-2xl border p-4 text-left transition-colors", form.shift === s.id ? "border-ev-gold bg-ev-gold/10" : "border-white/12 bg-ev-navy900 hover:border-white/30")}>
-                          <s.icon className={cn("h-5 w-5", form.shift === s.id ? "text-ev-gold" : "text-white/60")} />
-                          <div className="mt-2 text-sm font-semibold text-white">{s.label}</div>
-                          <div className="text-xs text-white/50">{s.time}</div>
-                        </button>
-                      ))}
+                    <div className="flex items-center justify-between mb-3">
+                      <Label className="text-white/80">{t("offline.shift")}</Label>
+                      {form.location && form.date ? (
+                        <span className="inline-flex items-center gap-1.5 text-xs text-white/55"><Users className="h-3.5 w-3.5 text-ev-gold" /> {SEATS_PER_SHIFT} {t("seats.left")} / {t("offline.shift").toLowerCase()}</span>
+                      ) : (
+                        <span className="text-xs text-white/40">{t("seats.pickFirst")}</span>
+                      )}
                     </div>
+                    <div className="grid sm:grid-cols-3 gap-3">
+                      {shifts.map((s) => {
+                        const a = shiftAvail[s.id];
+                        const full = a && a.status === "full";
+                        return (
+                          <button key={s.id} type="button" data-testid={`offline-shift-${s.id}`} disabled={full}
+                            onClick={() => !full && set("shift", s.id)}
+                            className={cn("relative rounded-2xl border p-4 text-left transition-colors",
+                              full ? "border-white/10 bg-ev-navy900/40 opacity-60 cursor-not-allowed"
+                                : form.shift === s.id ? "border-ev-gold bg-ev-gold/10" : "border-white/12 bg-ev-navy900 hover:border-white/30")}>
+                            <div className="flex items-start justify-between">
+                              <s.icon className={cn("h-5 w-5", form.shift === s.id ? "text-ev-gold" : "text-white/60")} />
+                              {a && <SeatBadge avail={a} t={t} />}
+                            </div>
+                            <div className="mt-2 text-sm font-semibold text-white">{s.label}</div>
+                            <div className="text-xs text-white/50">{s.time}</div>
+                            {a && !full && (
+                              <div className="mt-2.5">
+                                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                  <div className={cn("h-full rounded-full", a.status === "limited" ? "bg-amber-400" : "bg-ev-emerald")} style={{ width: `${(a.available / a.total) * 100}%` }} />
+                                </div>
+                                <div className="mt-1 text-[11px] text-white/50">{a.available} {t("seats.of")} {a.total} {t("seats.left")}</div>
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {selectedAvail && selectedAvail.status === "full" && (
+                      <p className="mt-2 text-xs text-ev-rose">{t("seats.fullNote")}</p>
+                    )}
                   </div>
 
                   <div>
@@ -165,7 +237,7 @@ export default function OfflineRegister() {
                 </div>
               )}
 
-              {/* STEP 3 - TARIFFS */}
+              {/* STEP 3 — TARIFFS */}
               {step === 2 && (
                 <div>
                   <h3 className="font-display text-xl text-white">{t("offline.tariff")}</h3>
@@ -187,16 +259,84 @@ export default function OfflineRegister() {
                 </div>
               )}
 
-              {/* STEP 4 - CONFIRM */}
+              {/* STEP 4 — PAYMENT */}
               {step === 3 && (
+                <div className="relative">
+                  <h3 className="font-display text-xl text-white">{t("pay.heading")}</h3>
+                  <p className="mt-1 text-sm text-white/55">{t("pay.sub")}</p>
+
+                  <div className="mt-5 grid sm:grid-cols-2 gap-4">
+                    {PAYMENT_METHODS.map((p) => (
+                      <button key={p.id} type="button" data-testid={`offline-payment-${p.id}`} onClick={() => set("payment", p.id)}
+                        className={cn("relative flex items-center gap-4 rounded-2xl border p-4 text-left transition-colors", form.payment === p.id ? "border-ev-gold bg-ev-gold/10" : "border-white/12 bg-ev-navy900 hover:border-white/30")}>
+                        <span className="grid place-items-center h-12 w-12 rounded-xl font-display text-lg text-white shadow-lg shrink-0" style={{ background: `linear-gradient(135deg, ${p.color}, ${p.color}cc)` }}>{p.short}</span>
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-white">{p.name}</div>
+                          <div className="text-xs text-white/50 truncate">{t(`pay.${p.descKey}`)}</div>
+                        </div>
+                        {form.payment === p.id && <Check className="ml-auto h-5 w-5 text-ev-gold shrink-0" />}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Amount + secure note */}
+                  <div className="mt-6 rounded-2xl border border-white/10 bg-ev-navy900 p-5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-white/60">{t("pay.amount")}</span>
+                      <span className="font-display text-2xl text-ev-gold">{formatSoum(selectedTariff?.price || 0)} <span className="text-sm text-white/50 font-sans">{t("common.soum")}</span></span>
+                    </div>
+                    {form.payment === "cash" && <p className="mt-3 text-xs text-ev-emerald">{t("pay.cashNote")}</p>}
+                    <div className="mt-4 flex items-center gap-2 text-[11px] text-white/45"><Lock className="h-3.5 w-3.5 text-ev-emerald" /> {t("pay.secured")}</div>
+                  </div>
+
+                  <Button
+                    data-testid="offline-pay-button"
+                    onClick={handlePay}
+                    disabled={!form.payment || paying}
+                    className="mt-6 w-full h-12 bg-ev-gold text-white hover:bg-ev-gold600 font-semibold text-base disabled:opacity-40"
+                  >
+                    {paying ? (
+                      <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> {t("pay.processing")}</>
+                    ) : form.payment === "cash" ? (
+                      <><CreditCard className="mr-2 h-5 w-5" /> {t("pay.cashBtn")}</>
+                    ) : (
+                      <><CreditCard className="mr-2 h-5 w-5" /> {t("pay.payBtn")} {formatSoum(selectedTariff?.price || 0)} {t("common.soum")}</>
+                    )}
+                  </Button>
+                  {!form.payment && <p className="mt-2 text-center text-xs text-white/40">{t("pay.choose")}</p>}
+
+                  {/* Processing overlay */}
+                  {paying && (
+                    <div className="absolute inset-0 -m-6 sm:-m-8 grid place-items-center rounded-[24px] bg-ev-navy900/85 backdrop-blur-sm">
+                      <div className="text-center">
+                        <div className="mx-auto grid place-items-center h-16 w-16 rounded-2xl shadow-lg" style={{ background: `linear-gradient(135deg, ${selectedPayment?.color || "#E8202A"}, ${selectedPayment?.color || "#E8202A"}cc)` }}>
+                          <Loader2 className="h-8 w-8 text-white animate-spin" />
+                        </div>
+                        <p className="mt-4 text-sm font-semibold text-white">{selectedPayment?.name}{t("pay.redirect")}</p>
+                        <p className="mt-1 text-xs text-white/55">{t("pay.processing")}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* STEP 5 — SUCCESS */}
+              {step === LAST && (
                 <div className="text-center py-6">
                   <div className="mx-auto grid place-items-center h-20 w-20 rounded-full bg-ev-emerald/15 text-ev-emerald ev-float">
                     <Check className="h-10 w-10" />
                   </div>
                   <h3 className="mt-6 font-display text-2xl text-white">{t("offline.successTitle")}</h3>
                   <p className="mt-2 text-white/65 max-w-md mx-auto">{t("offline.successSub")}</p>
-                  <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-ev-navy900 px-4 py-2 text-sm text-white/70">
-                    <MessageSquareText className="h-4 w-4 text-ev-gold" /> {t("offline.smsNote")}
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-ev-navy900 px-4 py-2 text-sm text-white/70">
+                      <MessageSquareText className="h-4 w-4 text-ev-gold" /> {t("offline.smsNote")}
+                    </span>
+                    {paid && (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-ev-emerald/30 bg-ev-emerald/10 px-4 py-2 text-sm text-ev-emerald">
+                        <ShieldCheck className="h-4 w-4" /> {t("offline.sPaid")} · {selectedPayment?.name}
+                      </span>
+                    )}
                   </div>
                   <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
                     <Button data-testid="offline-go-dashboard" onClick={() => navigate("/auth")} className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold">{t("offline.goDashboard")}</Button>
@@ -204,21 +344,23 @@ export default function OfflineRegister() {
                 </div>
               )}
 
-              {/* NAV BUTTONS */}
+              {/* NAV BUTTONS (hidden on payment & success steps) */}
               {step < 3 && (
                 <div className="mt-8 flex items-center justify-between">
                   <Button data-testid="wizard-prev-button" variant="ghost" onClick={prev} disabled={step === 0} className="text-white/70 hover:text-white hover:bg-white/5 disabled:opacity-30">
                     <ChevronLeft className="mr-1 h-4 w-4" /> {t("common.back")}
                   </Button>
-                  {step < 2 ? (
-                    <Button data-testid="wizard-next-button" onClick={next} disabled={!canNext()} className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold disabled:opacity-40">
-                      {t("common.continue")} <ChevronRight className="ml-1 h-4 w-4" />
-                    </Button>
-                  ) : (
-                    <Button data-testid="offline-confirm-button" onClick={next} disabled={!canNext()} className="bg-ev-emerald text-white hover:opacity-90 font-semibold disabled:opacity-40">
-                      <PartyPopper className="mr-1.5 h-4 w-4" /> {t("offline.confirmBtn")}
-                    </Button>
-                  )}
+                  <Button data-testid="wizard-next-button" onClick={next} disabled={!canNext()} className="bg-ev-gold text-white hover:bg-ev-gold600 font-semibold disabled:opacity-40">
+                    {t("common.continue")} <ChevronRight className="ml-1 h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+              {/* Payment step: only a back button (forward handled by Pay) */}
+              {step === 3 && !paying && (
+                <div className="mt-6">
+                  <Button data-testid="wizard-prev-button" variant="ghost" onClick={prev} className="text-white/70 hover:text-white hover:bg-white/5">
+                    <ChevronLeft className="mr-1 h-4 w-4" /> {t("common.back")}
+                  </Button>
                 </div>
               )}
             </div>
@@ -232,8 +374,11 @@ export default function OfflineRegister() {
                 <Row label={t("offline.sFormat")} value={selectedFormat?.label} />
                 <Row label={t("offline.sShift")} value={selectedShift ? `${selectedShift.label} (${selectedShift.time})` : null} />
                 <Row label={t("offline.location")} value={form.location} />
+                {form.date && <Row label={t("offline.date")} value={format(form.date, "dd MMM yyyy")} />}
+                {selectedAvail && <Row label={t("offline.sSeats")} value={`${selectedAvail.available} / ${selectedAvail.total}`} />}
                 <Row label={t("offline.sTariff")} value={selectedTariff ? tariffName(selectedTariff) : null} />
                 <Row label={t("offline.sSessions")} value={selectedTariff ? String(selectedTariff.sessions) : null} />
+                {selectedPayment && <Row label={t("offline.sPayment")} value={selectedPayment.name} />}
               </div>
               {!selectedTariff && !form.format && (
                 <p className="mt-4 text-xs text-white/45">{t("offline.sEmpty")}</p>
@@ -242,6 +387,11 @@ export default function OfflineRegister() {
                 <span className="text-sm text-white/60">{t("offline.sTotal")}</span>
                 <span className="font-display text-3xl text-ev-gold" data-testid="offline-total">{formatSoum(selectedTariff?.price || 0)} <span className="text-sm text-white/50 font-sans">{t("common.soum")}</span></span>
               </div>
+              {paid && (
+                <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-ev-emerald/10 border border-ev-emerald/25 py-2 text-sm text-ev-emerald">
+                  <ShieldCheck className="h-4 w-4" /> {t("offline.sPaid")}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -264,3 +414,16 @@ const Row = ({ label, value }) => (
     <span className={cn("font-medium text-right", value ? "text-white" : "text-white/30")}>{value || "—"}</span>
   </div>
 );
+
+const SeatBadge = ({ avail, t }) => {
+  const cfg = {
+    available: { cls: "text-ev-emerald bg-ev-emerald/12", dot: "bg-ev-emerald", label: t("seats.available") },
+    limited: { cls: "text-amber-300 bg-amber-400/12", dot: "bg-amber-300", label: t("seats.limited") },
+    full: { cls: "text-ev-rose bg-ev-rose/12", dot: "bg-ev-rose", label: t("seats.full") },
+  }[avail.status];
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold", cfg.cls)}>
+      <span className={cn("h-1.5 w-1.5 rounded-full", cfg.dot)} /> {cfg.label}
+    </span>
+  );
+};
