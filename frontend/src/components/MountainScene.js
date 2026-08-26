@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 
-// Premium alpine background: layered Everest ridges with atmospheric perspective,
+// Premium alpine background: layered mountain ridges with atmospheric perspective,
 // drifting clouds, aurora ribbons, a glowing moon, twinkling stars, falling snow
 // and a smooth mouse-driven 3D parallax.
 // variant: 'hero' | 'page' | 'minimal'
@@ -162,7 +162,7 @@ export const MountainScene = ({ variant = "page", className = "", children }) =>
             <path fill="url(#snow)" d="M900,300 L952,382 L922,388 L900,356 L876,388 L848,382 Z" opacity="0.9" />
           </g>
 
-          {/* Foreground — the Everest centerpiece (hero) */}
+          {/* Foreground — the mountain centerpiece (hero) */}
           {isHero && (
             <g ref={setLayer(6)}>
               <path fill="url(#ridge-near)" d="M0,600 L0,520 L260,470 L520,300 L760,140 L1000,330 L1240,470 L1440,500 L1440,600 Z" />

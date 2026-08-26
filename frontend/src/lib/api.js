@@ -32,6 +32,21 @@ export function getUserId() {
   return id;
 }
 
+async function uploadAudio(sessionId, part, blob) {
+  const form = new FormData();
+  form.append("part", part);
+  form.append("audio", blob, `${part}.webm`);
+  const res = await fetch(`${BASE}/api/exam/${sessionId}/speaking/audio`, { method: "POST", body: form });
+  if (!res.ok) {
+    let detail;
+    try { detail = (await res.json()).detail; } catch { /* noop */ }
+    const err = new Error(detail || `HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
 export const examApi = {
   start: (mockId = "full-8") =>
     req("/api/exam/start", { method: "POST", body: { mock_id: mockId, user_id: getUserId() } }),
@@ -44,5 +59,7 @@ export const examApi = {
     req(`/api/exam/${sessionId}/essay`, { method: "POST", body: { task, text } }),
   audioStart: (sessionId, section) =>
     req(`/api/exam/${sessionId}/audio/start`, { method: "POST", body: { section } }),
+  uploadSpeakingAudio: uploadAudio,
   submit: (sessionId) => req(`/api/exam/${sessionId}/submit`, { method: "POST" }),
+  regrade: (sessionId) => req(`/api/exam/${sessionId}/regrade`, { method: "POST" }),
 };

@@ -2,14 +2,14 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 
 const DICT = {
   uz: {
-    common: { soum: "so'm", back: "Orqaga", continue: "Davom etish", startTest: "Testni boshlash", learnMore: "Batafsil", free: "Bepul", perSession: "sessiya / dona", popular: "Ommabop", month: "oy", week: "hafta", brandName: "EVEREST MOCK" },
+    common: { soum: "so'm", back: "Orqaga", continue: "Davom etish", startTest: "Testni boshlash", learnMore: "Batafsil", free: "Bepul", perSession: "sessiya / dona", popular: "Ommabop", month: "oy", week: "hafta", brandName: "VOCABLY MOCK" },
     nav: { home: "Bosh sahifa", examTypes: "Imtihon turlari", prices: "Narxlar", online: "Online test", sample: "Natija namunasi", register: "Ro'yxatdan o'tish", login: "Kirish", dashboard: "Kabinet" },
     hero: {
-      badge1: "Respublikada #1", badge2: "11x IELTS 9.0", badge3: "6x Yil Brendi",
-      titleA: "Cho'qqiga chiqishdan oldin,", titleB: "cho'qqida mashq qiling",
-      lead: "EVEREST Mock — haqiqiy IELTS muhitida o'zingizni sinab ko'ring. Real format, jonli examiner va batafsil feedback bilan maqsadli band'ingizga eriching.",
+      badge1: "AI orqali baholash", badge2: "4 ta bo'lim — to'liq format", badge3: "Vocably ekotizimining bir qismi",
+      titleA: "Haqiqiy imtihondan oldin,", titleB: "haqiqiy sharoitda mashq qiling",
+      lead: "Vocably Mock — haqiqiy IELTS imtihon muhitida o'zingizni sinab ko'ring. Server tomonidan boshqariladigan timer, real format va Writing/Speaking uchun AI tomonidan tayyorlangan batafsil feedback bilan maqsadli band'ingizga eriching.",
       ctaOffline: "Offline mock'ga yozilish", ctaOnline: "Online testni boshlash",
-      stat1: "O'quvchilar", stat2: "Topshirilgan mock", stat3: "Manzillar",
+      stat1: "IELTS bo'limi", stat2: "AI avtomatik baholaydi", stat3: "onlayn kirish",
       summitTitle: "IELTS sayohatingiz", summitFrom: "Boshlang'ich", summitTo: "Maqsad", summitTarget: "Maqsad band"
     },
     mock: {
@@ -22,10 +22,10 @@ const DICT = {
       onCta: "Testni boshlash"
     },
     bands: { heading: "To'rt bo'lim — to'liq imtihon", listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", lDur: "40 savol / 30 daqiqa", rDur: "3 passage / 60 daqiqa", wDur: "Task 1 + Task 2 / 60 daqiqa", sDur: "3 qism / 11-14 daqiqa" },
-    why: { heading: "Nega EVEREST?", sub: "Natija beradigan tizim", f1t: "99.9% real muhit", f1d: "Haqiqiy CD IELTS interfeysi va tartibi bilan to'liq mos.", f2t: "Batafsil feedback", f2d: "Har bo'lim bo'yicha kuchli va zaif tomonlaringiz tahlili.", f3t: "Progress tracking", f3d: "Har mock bilan o'sishingizni grafiklarda kuzating.", f4t: "9.0 ustozlar", f4d: "11 marta IELTS 9.0 olgan ustozlardan baholash." },
-    testi: { heading: "Everesterlar fikri", sub: "Cho'qqiga chiqqanlar" },
-    ctaBand: { title: "Cho'qqi sizni kutmoqda", sub: "Bugun birinchi qadamni tashlang. Maqsadli band'ingiz bir mock narida.", btn1: "Offline mock'ga yozilish", btn2: "Online testni boshlash" },
-    footer: { desc: "EVEREST Mock — O'zbekistonning #1 o'quv markazi tomonidan tayyorlangan IELTS mock platformasi.", platform: "Platforma", everest: "EVEREST", contact: "Aloqa", rights: "Barcha huquqlar himoyalangan.", addresses: "25+ manzil bo'ylab" }
+    why: { heading: "Nega Vocably Mock?", sub: "Natija beradigan tizim", f1t: "99.9% real muhit", f1d: "Haqiqiy CD IELTS interfeysi va tartibi bilan to'liq mos.", f2t: "Batafsil feedback", f2d: "Har bo'lim bo'yicha kuchli va zaif tomonlaringiz tahlili.", f3t: "Progress tracking", f3d: "Har mock bilan o'sishingizni grafiklarda kuzating.", f4t: "AI + rasmiy mezonlar", f4d: "Writing va Speaking IELTS rasmiy baholash mezonlari asosida sun'iy intellekt tomonidan tahlil qilinadi." },
+    testi: { heading: "Foydalanuvchilar fikri", sub: "Maqsadli bandiga erishganlar" },
+    ctaBand: { title: "Maqsadli bandingiz endi yaqin", sub: "Bugun birinchi qadamni tashlang. Maqsadli band'ingiz bir mock narida.", btn1: "Offline mock'ga yozilish", btn2: "Online testni boshlash" },
+    footer: { desc: "Vocably Mock — Vocably platformasining IELTS mock imtihon tizimi. AI yordamida Writing va Speaking'ni baholaydi.", platform: "Platforma", brand: "VOCABLY", contact: "Aloqa", rights: "Barcha huquqlar himoyalangan.", addresses: "onlayn va tanlangan filiallarda", f1: "AI orqali Writing & Speaking baholash", f2: "4 ta IELTS bo'limi", f3: "Server tomonidan nazorat qilinuvchi timer", f4: "Vocably ekotizimining bir qismi" }
     ,
     offline: {
       breadcrumb: "Offline mock", heroTitle: "Offline Mock'ga yozilish", heroSub: "Markazda haqiqiy imtihon muhitida o'zingizni sinang",
@@ -36,7 +36,7 @@ const DICT = {
       cd: "Computer-based (CD)", cdDesc: "Kompyuterda topshiriladi", cefr: "Multi-Level (CEFR)", cefrDesc: "CEFR darajasi bo'yicha",
       tariff: "Tarifni tanlang", tariffNote: "Offline narxlar jonli examiner, joy va feedback folder bilan birga.",
       times: "martalik", select: "Tanlash", packagesHeading: "Mock paketlari va narxlari", packagesSub: "Ko'proq sessiya — arzonroq narx. O'zingizga mos paketni tanlang.",
-      successTitle: "Tabriklaymiz! Ro'yxatdan o'tdingiz", successSub: "Tafsilotlar SMS orqali yuboriladi. Cho'qqiga xush kelibsiz!",
+      successTitle: "Tabriklaymiz! Ro'yxatdan o'tdingiz", successSub: "Tafsilotlar SMS orqali yuboriladi. Vocably Mock'ga xush kelibsiz!",
       smsNote: "Imtihondan 24 soat oldin SMS eslatma yuboriladi.",
       summary: "Buyurtma xulosasi", sFormat: "Format", sShift: "Smena", sTariff: "Tarif", sSessions: "Sessiyalar", sTotal: "Jami", sEmpty: "Tanlovlaringiz shu yerda ko'rinadi",
       sPayment: "To'lov usuli", sSeats: "Bo'sh joy", sPaid: "To'landi",
@@ -57,20 +57,20 @@ const DICT = {
     },
     online: {
       breadcrumb: "Online mock", heroTitle: "Online Mock — uydan turib mashq", heroSub: "Istalgan vaqtda, AI baholash bilan bir zumda natija",
-      advHeading: "Online'ning afzalliklari", a1: "Bir zumda natija", a1d: "Test tugashi bilanoq band'ingizni ko'ring.", a2: "AI baholash", a2d: "Writing va Speaking AI tomonidan baholanadi.", a3: "Cheksiz mashq", a3d: "Xohlagancha mock yeching, chegara yo'q.", a4: "Google / Apple kirish", a4d: "Bir tugma bilan tez kirish.",
+      advHeading: "Online'ning afzalliklari", a1: "Bir zumda natija", a1d: "Test tugashi bilanoq band'ingizni ko'ring.", a2: "AI baholash", a2d: "Writing va Speaking Gemini AI tomonidan baholanadi.", a3: "Cheksiz mashq", a3d: "Xohlagancha mock yeching, chegara yo'q.", a4: "Google / Apple kirish", a4d: "Bir tugma bilan tez kirish.",
       priceHeading: "Online narxlar", priceSub: "Offline'dan ancha arzon — joy va examiner harajati yo'q",
       single: "Single Test", singleD: "1 to'liq online mock", weekly: "Weekly Pass", weeklyD: "7 kun cheksiz mock", monthly: "Monthly Pass", monthlyD: "30 kun cheksiz + AI feedback", trial: "Free Trial", trialD: "1 bo'lim bepul sinab ko'rish",
       ctaTrial: "Bepul sinab ko'rish", ctaLogin: "Login / Ro'yxat"
     },
     auth: {
-      leftTitle: "Uydan turib cho'qqiga qadam tashlang", leftSub: "Online platformaga kiring va cheksiz mashq qiling.",
+      leftTitle: "Uydan turib maqsadingiz sari qadam tashlang", leftSub: "Online platformaga kiring va cheksiz mashq qiling.",
       adv1: "Cheksiz online mock", adv2: "AI feedback va tahlil", adv3: "Progress tracking",
       loginTab: "Kirish", registerTab: "Ro'yxat", emailOrPhone: "Email yoki telefon", password: "Parol", confirmPassword: "Parolni tasdiqlang", name: "To'liq ism",
       loginBtn: "Kirish", registerBtn: "Ro'yxatdan o'tish", or: "yoki", google: "Google orqali kirish", apple: "Apple orqali kirish", backHome: "Bosh sahifaga qaytish",
       otpTitle: "Tasdiqlash kodi", otpSub: "raqamiga yuborilgan 6 xonali kodni kiriting", otpVerify: "Tasdiqlash", otpResend: "Kodni qayta yuborish", otpResendIn: "Qayta yuborish", forgot: "Parolni unutdingizmi?"
     },
     dash: {
-      greeting: "Salom", subtitle: "Cho'qqiga yana", subtitle2: "band qoldi. Bugun mashq qilamizmi?",
+      greeting: "Salom", subtitle: "Maqsadli bandingizga yana", subtitle2: "band qoldi. Bugun mashq qilamizmi?",
       statLast: "So'nggi overall", statGrowth: "O'sish", statMocks: "Topshirilgan mock", statStreak: "Kunlik streak",
       available: "Mavjud mock imtihonlar", recent: "So'nggi natijalar", startNew: "Yangi mock boshlash", start: "Boshlash", view: "Ko'rish", noResults: "Hali natijalar yo'q", overall: "Overall"
     },
@@ -78,16 +78,19 @@ const DICT = {
       submit: "Topshirish", prev: "Oldingi", next: "Keyingi", question: "Savol", of: "/", words: "so'z", part: "Qism",
       navTitle: "Savollar", confirmSubmit: "Testni topshirasizmi?", confirmSubmitDesc: "Topshirgandan keyin javoblarni o'zgartira olmaysiz.", cancel: "Bekor qilish", yesSubmit: "Ha, topshirish",
       passage: "Matn", listeningNote: "Audio'ni eshiting va savollarga javob bering", writingNote: "Quyidagi mavzuda insho yozing", speakingNote: "Savolni o'qing va javobingizni yozib oling", record: "Yozib olish", recording: "Yozilmoqda...", stopRecord: "To'xtatish", answered: "javob berildi", playAudio: "Audio'ni ijro etish", pauseAudio: "To'xtatib turish",
-      loading: "Imtihon yuklanmoqda...", errorTitle: "Ulanishda xatolik", errorSub: "Serverга ulanib bo'lmadi. Internetni tekshiring va qayta urinib ko'ring.", retry: "Qayta urinish",
+      loading: "Imtihon yuklanmoqda...", errorTitle: "Ulanishda xatolik", errorSub: "Serverga ulanib bo'lmadi. Internetni tekshiring va qayta urinib ko'ring.", retry: "Qayta urinish",
       sectionLocked: "Bu bo'lim vaqti tugadi — javoblar saqlandi va qulflandi.", audioOnce: "Audio faqat BIR MARTA ijro etiladi. Ortga qaytarib bo'lmaydi.", audioPlayedOnce: "Audio boshlandi — qayta ijro etib bo'lmaydi.",
-      demoMode: "Demo rejimi — server ulanmagan, natija qurilmangizda hisoblanadi."
+      demoMode: "Demo rejimi — server ulanmagan, natija qurilmangizda hisoblanadi.",
+      reviewTitle: "Topshirishdan oldin ko'rib chiqing", reviewSub: "Javobsiz savollaringiz bor. Baribir topshirasizmi?", unanswered: "javobsiz", jumpTo: "O'tish", micPermission: "Mikrofonga ruxsat kerak", micDenied: "Mikrofonga ruxsat berilmadi — brauzer sozlamalarini tekshiring.", gapPlaceholder: "Javobingizni yozing...",
+      speakingPrep: "Tayyorgarlik", speakingPrepNote: "Javobingizni tayyorlash uchun vaqtingiz bor", listenNote: "Diqqat bilan tinglang — audio faqat bir marta ijro etiladi"
     },
     result: {
-      title: "Mock natijasi", congrats: "Ajoyib natija! Cho'qqiga yaqinlashdingiz.", overall: "Umumiy band", breakdown: "Bo'limlar tahlili",
+      title: "Mock natijasi", congrats: "Ajoyib natija! Maqsadli bandingizga yaqinlashdingiz.", overall: "Umumiy band", breakdown: "Bo'limlar tahlili",
       feedback: "Batafsil feedback", strengths: "Kuchli tomonlar", improvements: "Yaxshilash kerak",
       backDashboard: "Kabinetga qaytish", retry: "Yana mashq qilish", academic: "Academic",
-      analysis: "Javoblar tahlili", pending: "Baholanmoqda", pendingNote: "Writing va Speaking sun'iy intellekt tomonidan baholanmoqda — natija taxminiy.",
-      rawScore: "Xom ball", yourAns: "Sizning javobingiz", correctAns: "To'g'ri javob", correctMark: "To'g'ri", wrongMark: "Noto'g'ri", noAnswer: "Javob yo'q"
+      analysis: "Javoblar tahlili", pending: "Baholanmoqda", pendingNote: "Writing va Speaking Gemini AI tomonidan baholanmoqda — bir necha soniya kuting.",
+      rawScore: "Xom ball", yourAns: "Sizning javobingiz", correctAns: "To'g'ri javob", correctMark: "To'g'ri", wrongMark: "Noto'g'ri", noAnswer: "Javob yo'q",
+      aiFeedback: "AI baholovchi izohi", criteria: "Mezonlar bo'yicha baho", taskAchievement: "Task Achievement", coherence: "Coherence & Cohesion", lexical: "Lexical Resource", grammar: "Grammar Range & Accuracy", fluency: "Fluency & Coherence", pronunciation: "Pronunciation", transcript: "Sizning nutqingiz transkripti", essayText: "Sizning insho matningiz", gradingError: "Baholashda xatolik yuz berdi — qayta urinib ko'ring", regrade: "Qayta baholash"
     },
     admin: {
       title: "Admin — Savollar boshqaruvi", sub: "Mock savollarini qo'shing va tahrirlang", addQuestion: "Savol qo'shish", section: "Bo'lim",
@@ -97,14 +100,14 @@ const DICT = {
   },
 
   ru: {
-    common: { soum: "сум", back: "Назад", continue: "Продолжить", startTest: "Начать тест", learnMore: "Подробнее", free: "Бесплатно", perSession: "сессия / шт", popular: "Популярно", month: "мес", week: "нед", brandName: "EVEREST MOCK" },
+    common: { soum: "сум", back: "Назад", continue: "Продолжить", startTest: "Начать тест", learnMore: "Подробнее", free: "Бесплатно", perSession: "сессия / шт", popular: "Популярно", month: "мес", week: "нед", brandName: "VOCABLY MOCK" },
     nav: { home: "Главная", examTypes: "Типы экзаменов", prices: "Цены", online: "Онлайн тест", sample: "Пример результата", register: "Регистрация", login: "Войти", dashboard: "Кабинет" },
     hero: {
-      badge1: "#1 в Республике", badge2: "11x IELTS 9.0", badge3: "6x Бренд года",
-      titleA: "Прежде чем покорить вершину,", titleB: "тренируйтесь на вершине",
-      lead: "EVEREST Mock — проверьте себя в реальной среде IELTS. Настоящий формат, живой экзаменатор и подробный фидбек для достижения целевого балла.",
+      badge1: "Оценка через AI", badge2: "4 секции — полный формат", badge3: "Часть экосистемы Vocably",
+      titleA: "Прежде чем сдавать настоящий экзамен,", titleB: "тренируйтесь в реальных условиях",
+      lead: "Vocably Mock — проверьте себя в настоящей среде IELTS. Таймер под контролем сервера, реальный формат и подробный AI-фидбек по Writing и Speaking для достижения целевого балла.",
       ctaOffline: "Записаться на офлайн mock", ctaOnline: "Начать онлайн тест",
-      stat1: "Студентов", stat2: "Сдано mock", stat3: "Филиалов",
+      stat1: "секции IELTS", stat2: "AI оценивает автоматически", stat3: "доступ онлайн",
       summitTitle: "Ваш путь к IELTS", summitFrom: "Старт", summitTo: "Цель", summitTarget: "Целевой балл"
     },
     mock: {
@@ -117,10 +120,10 @@ const DICT = {
       onCta: "Начать тест"
     },
     bands: { heading: "Четыре секции — полный экзамен", listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", lDur: "40 вопросов / 30 минут", rDur: "3 passage / 60 минут", wDur: "Task 1 + Task 2 / 60 минут", sDur: "3 части / 11-14 минут" },
-    why: { heading: "Почему EVEREST?", sub: "Система, дающая результат", f1t: "99.9% реальная среда", f1d: "Полное соответствие интерфейсу и порядку CD IELTS.", f2t: "Подробный фидбек", f2d: "Анализ сильных и слабых сторон по каждой секции.", f3t: "Отслеживание прогресса", f3d: "Следите за ростом с каждым mock в графиках.", f4t: "Преподаватели 9.0", f4d: "Оценка от преподавателей с 11x IELTS 9.0." },
-    testi: { heading: "Отзывы эвересторов", sub: "Те, кто покорил вершину" },
-    ctaBand: { title: "Вершина ждёт вас", sub: "Сделайте первый шаг сегодня. Ваш целевой балл — в одном mock.", btn1: "Записаться на офлайн mock", btn2: "Начать онлайн тест" },
-    footer: { desc: "EVEREST Mock — платформа IELTS mock от #1 учебного центра Узбекистана.", platform: "Платформа", everest: "EVEREST", contact: "Контакты", rights: "Все права защищены.", addresses: "в 25+ филиалах" },
+    why: { heading: "Почему Vocably Mock?", sub: "Система, дающая результат", f1t: "99.9% реальная среда", f1d: "Полное соответствие интерфейсу и порядку CD IELTS.", f2t: "Подробный фидбек", f2d: "Анализ сильных и слабых сторон по каждой секции.", f3t: "Отслеживание прогресса", f3d: "Следите за ростом с каждым mock в графиках.", f4t: "AI + официальные критерии", f4d: "Writing и Speaking анализируются ИИ по официальным критериям оценки IELTS." },
+    testi: { heading: "Отзывы пользователей", sub: "Те, кто достиг цели" },
+    ctaBand: { title: "Ваш целевой балл уже близко", sub: "Сделайте первый шаг сегодня. Ваш целевой балл — в одном mock.", btn1: "Записаться на офлайн mock", btn2: "Начать онлайн тест" },
+    footer: { desc: "Vocably Mock — система пробных экзаменов IELTS от платформы Vocably. Writing и Speaking оцениваются с помощью AI.", platform: "Платформа", brand: "VOCABLY", contact: "Контакты", rights: "Все права защищены.", addresses: "онлайн и в отдельных филиалах", f1: "Оценка Writing и Speaking через AI", f2: "4 секции IELTS", f3: "Таймер под контролем сервера", f4: "Часть экосистемы Vocably" },
     offline: {
       breadcrumb: "Офлайн mock", heroTitle: "Запись на офлайн Mock", heroSub: "Проверьте себя в реальной среде экзамена в центре",
       step1: "Личное", step2: "Сессия", step3: "Тариф", stepPay: "Оплата", step4: "Подтверждение",
@@ -130,7 +133,7 @@ const DICT = {
       cd: "Computer-based (CD)", cdDesc: "Сдаётся на компьютере", cefr: "Multi-Level (CEFR)", cefrDesc: "По уровню CEFR",
       tariff: "Выберите тариф", tariffNote: "Офлайн цены включают живого экзаменатора, место и папку фидбека.",
       times: "раз", select: "Выбрать", packagesHeading: "Пакеты mock и цены", packagesSub: "Больше сессий — ниже цена. Выберите подходящий пакет.",
-      successTitle: "Поздравляем! Вы зарегистрированы", successSub: "Детали будут отправлены по SMS. Добро пожаловать на вершину!",
+      successTitle: "Поздравляем! Вы зарегистрированы", successSub: "Детали будут отправлены по SMS. Добро пожаловать в Vocably Mock!",
       smsNote: "SMS-напоминание придёт за 24 часа до экзамена.",
       summary: "Сводка заказа", sFormat: "Формат", sShift: "Смена", sTariff: "Тариф", sSessions: "Сессии", sTotal: "Итого", sEmpty: "Ваш выбор появится здесь",
       sPayment: "Способ оплаты", sSeats: "Свободно", sPaid: "Оплачено",
@@ -151,20 +154,20 @@ const DICT = {
     },
     online: {
       breadcrumb: "Онлайн mock", heroTitle: "Онлайн Mock — практика из дома", heroSub: "В любое время, мгновенный результат с AI оценкой",
-      advHeading: "Преимущества онлайн", a1: "Мгновенный результат", a1d: "Узнайте балл сразу после теста.", a2: "AI оценка", a2d: "Writing и Speaking оцениваются AI.", a3: "Безлимитная практика", a3d: "Решайте mock сколько угодно.", a4: "Вход Google / Apple", a4d: "Быстрый вход в один клик.",
+      advHeading: "Преимущества онлайн", a1: "Мгновенный результат", a1d: "Узнайте балл сразу после теста.", a2: "AI оценка", a2d: "Writing и Speaking оцениваются Gemini AI.", a3: "Безлимитная практика", a3d: "Решайте mock сколько угодно.", a4: "Вход Google / Apple", a4d: "Быстрый вход в один клик.",
       priceHeading: "Онлайн цены", priceSub: "Намного дешевле офлайн — нет затрат на место и экзаменатора",
       single: "Single Test", singleD: "1 полный онлайн mock", weekly: "Weekly Pass", weeklyD: "7 дней безлимит", monthly: "Monthly Pass", monthlyD: "30 дней безлимит + AI фидбек", trial: "Free Trial", trialD: "1 секция бесплатно",
       ctaTrial: "Попробовать бесплатно", ctaLogin: "Вход / Регистрация"
     },
     auth: {
-      leftTitle: "Шагните к вершине из дома", leftSub: "Войдите на онлайн платформу и тренируйтесь без ограничений.",
+      leftTitle: "Сделайте шаг к цели из дома", leftSub: "Войдите на онлайн платформу и тренируйтесь без ограничений.",
       adv1: "Безлимитные онлайн mock", adv2: "AI фидбек и анализ", adv3: "Отслеживание прогресса",
       loginTab: "Вход", registerTab: "Регистрация", emailOrPhone: "Email или телефон", password: "Пароль", confirmPassword: "Подтвердите пароль", name: "Полное имя",
       loginBtn: "Войти", registerBtn: "Зарегистрироваться", or: "или", google: "Войти через Google", apple: "Войти через Apple", backHome: "Вернуться на главную",
       otpTitle: "Код подтверждения", otpSub: "Введите 6-значный код, отправленный на", otpVerify: "Подтвердить", otpResend: "Отправить код снова", otpResendIn: "Повторить через", forgot: "Забыли пароль?"
     },
     dash: {
-      greeting: "Привет", subtitle: "До вершины ещё", subtitle2: "балл. Потренируемся сегодня?",
+      greeting: "Привет", subtitle: "До целевого балла ещё", subtitle2: "балл. Потренируемся сегодня?",
       statLast: "Последний overall", statGrowth: "Рост", statMocks: "Сдано mock", statStreak: "Дневной стрик",
       available: "Доступные mock экзамены", recent: "Последние результаты", startNew: "Начать новый mock", start: "Начать", view: "Смотреть", noResults: "Пока нет результатов", overall: "Overall"
     },
@@ -174,14 +177,17 @@ const DICT = {
       passage: "Текст", listeningNote: "Прослушайте аудио и ответьте на вопросы", writingNote: "Напишите эссе на следующую тему", speakingNote: "Прочитайте вопрос и запишите ответ", record: "Записать", recording: "Запись...", stopRecord: "Остановить", answered: "отвечено", playAudio: "Воспроизвести", pauseAudio: "Пауза",
       loading: "Загрузка экзамена...", errorTitle: "Ошибка подключения", errorSub: "Не удалось подключиться к серверу. Проверьте интернет и повторите.", retry: "Повторить",
       sectionLocked: "Время этой секции истекло — ответы сохранены и заблокированы.", audioOnce: "Аудио воспроизводится ТОЛЬКО ОДИН РАЗ. Перемотка недоступна.", audioPlayedOnce: "Аудио запущено — повторное воспроизведение недоступно.",
-      demoMode: "Демо-режим — сервер не подключён, результат считается на вашем устройстве."
+      demoMode: "Демо-режим — сервер не подключён, результат считается на вашем устройстве.",
+      reviewTitle: "Проверьте перед отправкой", reviewSub: "У вас есть вопросы без ответа. Всё равно отправить?", unanswered: "без ответа", jumpTo: "Перейти", micPermission: "Нужен доступ к микрофону", micDenied: "Доступ к микрофону не предоставлен — проверьте настройки браузера.", gapPlaceholder: "Введите ваш ответ...",
+      speakingPrep: "Подготовка", speakingPrepNote: "У вас есть время подготовить ответ", listenNote: "Слушайте внимательно — аудио воспроизводится только один раз"
     },
     result: {
-      title: "Результат mock", congrats: "Отличный результат! Вы приблизились к вершине.", overall: "Общий балл", breakdown: "Анализ секций",
+      title: "Результат mock", congrats: "Отличный результат! Вы приблизились к целевому баллу.", overall: "Общий балл", breakdown: "Анализ секций",
       feedback: "Подробный фидбек", strengths: "Сильные стороны", improvements: "Нужно улучшить",
       backDashboard: "Вернуться в кабинет", retry: "Тренироваться снова", academic: "Academic",
-      analysis: "Анализ ответов", pending: "На проверке", pendingNote: "Writing и Speaking оцениваются ИИ — результат приблизительный.",
-      rawScore: "Сырой балл", yourAns: "Ваш ответ", correctAns: "Правильный ответ", correctMark: "Верно", wrongMark: "Неверно", noAnswer: "Нет ответа"
+      analysis: "Анализ ответов", pending: "На проверке", pendingNote: "Writing и Speaking оцениваются Gemini AI — подождите несколько секунд.",
+      rawScore: "Сырой балл", yourAns: "Ваш ответ", correctAns: "Правильный ответ", correctMark: "Верно", wrongMark: "Неверно", noAnswer: "Нет ответа",
+      aiFeedback: "Комментарий AI-эксперта", criteria: "Оценка по критериям", taskAchievement: "Task Achievement", coherence: "Coherence & Cohesion", lexical: "Lexical Resource", grammar: "Grammar Range & Accuracy", fluency: "Fluency & Coherence", pronunciation: "Pronunciation", transcript: "Транскрипт вашей речи", essayText: "Текст вашего эссе", gradingError: "Ошибка при оценке — попробуйте снова", regrade: "Оценить заново"
     },
     admin: {
       title: "Админ — Управление вопросами", sub: "Добавляйте и редактируйте вопросы mock", addQuestion: "Добавить вопрос", section: "Секция",
@@ -191,14 +197,14 @@ const DICT = {
   },
 
   en: {
-    common: { soum: "UZS", back: "Back", continue: "Continue", startTest: "Start test", learnMore: "Learn more", free: "Free", perSession: "per session", popular: "Popular", month: "mo", week: "wk", brandName: "EVEREST MOCK" },
+    common: { soum: "UZS", back: "Back", continue: "Continue", startTest: "Start test", learnMore: "Learn more", free: "Free", perSession: "per session", popular: "Popular", month: "mo", week: "wk", brandName: "VOCABLY MOCK" },
     nav: { home: "Home", examTypes: "Exam types", prices: "Pricing", online: "Online test", sample: "Sample result", register: "Register", login: "Login", dashboard: "Dashboard" },
     hero: {
-      badge1: "#1 in the Republic", badge2: "11x IELTS 9.0", badge3: "6x Brand of the Year",
-      titleA: "Before you reach the summit,", titleB: "practice at the summit",
-      lead: "EVEREST Mock — test yourself in a true IELTS environment. Real format, live examiner and detailed feedback to reach your target band.",
+      badge1: "AI-based scoring", badge2: "4 sections — full format", badge3: "Part of the Vocably ecosystem",
+      titleA: "Before the real exam,", titleB: "practice under real conditions",
+      lead: "Vocably Mock — test yourself in a true IELTS environment. A server-controlled timer, the real exam format, and detailed AI feedback on Writing and Speaking to reach your target band.",
       ctaOffline: "Register for offline mock", ctaOnline: "Start online test",
-      stat1: "Students", stat2: "Mocks taken", stat3: "Locations",
+      stat1: "IELTS sections", stat2: "AI scores automatically", stat3: "online access",
       summitTitle: "Your IELTS journey", summitFrom: "Start", summitTo: "Goal", summitTarget: "Target band"
     },
     mock: {
@@ -211,10 +217,10 @@ const DICT = {
       onCta: "Start test"
     },
     bands: { heading: "Four sections — a full exam", listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", lDur: "40 questions / 30 min", rDur: "3 passages / 60 min", wDur: "Task 1 + Task 2 / 60 min", sDur: "3 parts / 11-14 min" },
-    why: { heading: "Why EVEREST?", sub: "A system that delivers results", f1t: "99.9% real environment", f1d: "Fully matches the real CD IELTS interface and flow.", f2t: "Detailed feedback", f2d: "Analysis of your strengths and weaknesses per section.", f3t: "Progress tracking", f3d: "Track your growth with every mock on charts.", f4t: "9.0 teachers", f4d: "Scoring by teachers with 11x IELTS 9.0." },
-    testi: { heading: "What Everesters say", sub: "Those who reached the summit" },
-    ctaBand: { title: "The summit awaits you", sub: "Take your first step today. Your target band is one mock away.", btn1: "Register for offline mock", btn2: "Start online test" },
-    footer: { desc: "EVEREST Mock — an IELTS mock platform built by Uzbekistan's #1 learning center.", platform: "Platform", everest: "EVEREST", contact: "Contact", rights: "All rights reserved.", addresses: "across 25+ locations" },
+    why: { heading: "Why Vocably Mock?", sub: "A system that delivers results", f1t: "99.9% real environment", f1d: "Fully matches the real CD IELTS interface and flow.", f2t: "Detailed feedback", f2d: "Analysis of your strengths and weaknesses per section.", f3t: "Progress tracking", f3d: "Track your growth with every mock on charts.", f4t: "AI + official criteria", f4d: "Writing and Speaking are analysed by AI against the official IELTS band descriptors." },
+    testi: { heading: "What our users say", sub: "Those who reached their target band" },
+    ctaBand: { title: "Your target band is now within reach", sub: "Take your first step today. Your target band is one mock away.", btn1: "Register for offline mock", btn2: "Start online test" },
+    footer: { desc: "Vocably Mock — the IELTS mock exam system from the Vocably platform. Writing and Speaking are scored with AI.", platform: "Platform", brand: "VOCABLY", contact: "Contact", rights: "All rights reserved.", addresses: "online and at select branches", f1: "AI-scored Writing & Speaking", f2: "4 IELTS sections", f3: "Server-controlled timer", f4: "Part of the Vocably ecosystem" },
     offline: {
       breadcrumb: "Offline mock", heroTitle: "Register for offline Mock", heroSub: "Test yourself in a real exam environment at the center",
       step1: "Personal", step2: "Session", step3: "Tariff", stepPay: "Payment", step4: "Confirm",
@@ -224,7 +230,7 @@ const DICT = {
       cd: "Computer-based (CD)", cdDesc: "Taken on a computer", cefr: "Multi-Level (CEFR)", cefrDesc: "By CEFR level",
       tariff: "Choose a tariff", tariffNote: "Offline prices include a live examiner, venue and feedback folder.",
       times: "× Session", select: "Select", packagesHeading: "Mock packages & pricing", packagesSub: "More sessions — lower price. Pick the package that fits you.",
-      successTitle: "Congratulations! You're registered", successSub: "Details will be sent via SMS. Welcome to the summit!",
+      successTitle: "Congratulations! You're registered", successSub: "Details will be sent via SMS. Welcome to Vocably Mock!",
       smsNote: "An SMS reminder is sent 24 hours before the exam.",
       summary: "Order summary", sFormat: "Format", sShift: "Shift", sTariff: "Tariff", sSessions: "Sessions", sTotal: "Total", sEmpty: "Your selections will appear here",
       sPayment: "Payment method", sSeats: "Seats left", sPaid: "Paid",
@@ -245,20 +251,20 @@ const DICT = {
     },
     online: {
       breadcrumb: "Online mock", heroTitle: "Online Mock — practice from home", heroSub: "Anytime, instant results with AI scoring",
-      advHeading: "Online advantages", a1: "Instant results", a1d: "See your band right after the test.", a2: "AI scoring", a2d: "Writing and Speaking scored by AI.", a3: "Unlimited practice", a3d: "Take as many mocks as you want.", a4: "Google / Apple login", a4d: "Fast one-click access.",
+      advHeading: "Online advantages", a1: "Instant results", a1d: "See your band right after the test.", a2: "AI scoring", a2d: "Writing and Speaking scored by Gemini AI.", a3: "Unlimited practice", a3d: "Take as many mocks as you want.", a4: "Google / Apple login", a4d: "Fast one-click access.",
       priceHeading: "Online pricing", priceSub: "Much cheaper than offline — no venue or examiner costs",
       single: "Single Test", singleD: "1 full online mock", weekly: "Weekly Pass", weeklyD: "7 days unlimited", monthly: "Monthly Pass", monthlyD: "30 days unlimited + AI feedback", trial: "Free Trial", trialD: "Try 1 section free",
       ctaTrial: "Try for free", ctaLogin: "Login / Register"
     },
     auth: {
-      leftTitle: "Step toward the summit from home", leftSub: "Log in to the online platform and practice without limits.",
+      leftTitle: "Step toward your goal from home", leftSub: "Log in to the online platform and practice without limits.",
       adv1: "Unlimited online mocks", adv2: "AI feedback and analysis", adv3: "Progress tracking",
       loginTab: "Login", registerTab: "Register", emailOrPhone: "Email or phone", password: "Password", confirmPassword: "Confirm password", name: "Full name",
       loginBtn: "Login", registerBtn: "Register", or: "or", google: "Continue with Google", apple: "Continue with Apple", backHome: "Back to home",
       otpTitle: "Verification code", otpSub: "Enter the 6-digit code sent to", otpVerify: "Verify", otpResend: "Resend code", otpResendIn: "Resend in", forgot: "Forgot password?"
     },
     dash: {
-      greeting: "Hello", subtitle: "Just", subtitle2: "band to the summit. Shall we practice today?",
+      greeting: "Hello", subtitle: "Just", subtitle2: "band to your target. Shall we practice today?",
       statLast: "Last overall", statGrowth: "Growth", statMocks: "Mocks taken", statStreak: "Daily streak",
       available: "Available mock exams", recent: "Recent results", startNew: "Start new mock", start: "Start", view: "View", noResults: "No results yet", overall: "Overall"
     },
@@ -268,14 +274,17 @@ const DICT = {
       passage: "Passage", listeningNote: "Listen to the audio and answer the questions", writingNote: "Write an essay on the following topic", speakingNote: "Read the question and record your answer", record: "Record", recording: "Recording...", stopRecord: "Stop", answered: "answered", playAudio: "Play audio", pauseAudio: "Pause",
       loading: "Loading exam...", errorTitle: "Connection error", errorSub: "Couldn't reach the server. Check your internet and try again.", retry: "Retry",
       sectionLocked: "This section's time is over — your answers are saved and locked.", audioOnce: "The audio plays ONLY ONCE. Rewinding is not allowed.", audioPlayedOnce: "Audio started — it cannot be replayed.",
-      demoMode: "Demo mode — server not connected, scored on your device."
+      demoMode: "Demo mode — server not connected, scored on your device.",
+      reviewTitle: "Review before you submit", reviewSub: "You have unanswered questions. Submit anyway?", unanswered: "unanswered", jumpTo: "Jump to", micPermission: "Microphone access needed", micDenied: "Microphone access was denied — check your browser settings.", gapPlaceholder: "Type your answer...",
+      speakingPrep: "Preparation", speakingPrepNote: "You have time to prepare your answer", listenNote: "Listen carefully — the audio plays only once"
     },
     result: {
-      title: "Mock result", congrats: "Great result! You're closer to the summit.", overall: "Overall band", breakdown: "Section breakdown",
+      title: "Mock result", congrats: "Great result! You're closer to your target band.", overall: "Overall band", breakdown: "Section breakdown",
       feedback: "Detailed feedback", strengths: "Strengths", improvements: "To improve",
       backDashboard: "Back to dashboard", retry: "Practice again", academic: "Academic",
-      analysis: "Answer analysis", pending: "Pending", pendingNote: "Writing and Speaking are graded by AI — the result is approximate.",
-      rawScore: "Raw score", yourAns: "Your answer", correctAns: "Correct answer", correctMark: "Correct", wrongMark: "Wrong", noAnswer: "No answer"
+      analysis: "Answer analysis", pending: "Pending", pendingNote: "Writing and Speaking are being graded by Gemini AI — please wait a few seconds.",
+      rawScore: "Raw score", yourAns: "Your answer", correctAns: "Correct answer", correctMark: "Correct", wrongMark: "Wrong", noAnswer: "No answer",
+      aiFeedback: "AI examiner's comment", criteria: "Criteria breakdown", taskAchievement: "Task Achievement", coherence: "Coherence & Cohesion", lexical: "Lexical Resource", grammar: "Grammar Range & Accuracy", fluency: "Fluency & Coherence", pronunciation: "Pronunciation", transcript: "Transcript of your speech", essayText: "Your essay text", gradingError: "Grading failed — please try again", regrade: "Re-grade"
     },
     admin: {
       title: "Admin — Question management", sub: "Add and edit mock questions", addQuestion: "Add question", section: "Section",
@@ -300,7 +309,7 @@ const I18nContext = createContext(null);
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("ev_lang") || "uz";
+      return localStorage.getItem("voc_lang") || "uz";
     }
     return "uz";
   });
@@ -313,7 +322,7 @@ export function I18nProvider({ children }) {
 
   const setLang = useCallback((l) => {
     setLangState(l);
-    try { localStorage.setItem("ev_lang", l); } catch (e) { /* noop */ }
+    try { localStorage.setItem("voc_lang", l); } catch (e) { /* noop */ }
   }, []);
 
   const t = useCallback(

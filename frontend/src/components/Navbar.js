@@ -55,7 +55,7 @@ export const Navbar = () => {
     >
       <nav className="ev-container px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
-          <button onClick={() => go("/")} data-testid="navbar-logo" className="shrink-0" aria-label="EVEREST MOCK home">
+          <button onClick={() => go("/")} data-testid="navbar-logo" className="shrink-0" aria-label="VOCABLY MOCK home">
             <Logo />
           </button>
 

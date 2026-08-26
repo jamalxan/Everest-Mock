@@ -67,7 +67,7 @@ export default function Landing() {
               </div>
 
               <div className="mt-10 grid grid-cols-3 gap-4 max-w-lg">
-                {[{ v: "24 000+", l: t("hero.stat1") }, { v: "1000+", l: t("hero.stat2") }, { v: "25+", l: t("hero.stat3") }].map((s) => (
+                {[{ v: "4", l: t("hero.stat1") }, { v: "AI", l: t("hero.stat2") }, { v: "24/7", l: t("hero.stat3") }].map((s) => (
                   <div key={s.l}>
                     <div className="font-display text-2xl sm:text-3xl text-ev-gold">{s.v}</div>
                     <div className="text-xs text-white/55 mt-0.5">{s.l}</div>
@@ -189,7 +189,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* WHY EVEREST */}
+      {/* WHY VOCABLY MOCK */}
       <section className="relative py-20 sm:py-24 bg-ev-navy900">
         <div className="ev-container px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-2xl mx-auto">

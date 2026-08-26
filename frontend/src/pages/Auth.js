@@ -68,7 +68,7 @@ export default function Auth() {
                 ))}
               </ul>
             </div>
-            <div className="text-xs text-white/40">© {new Date().getFullYear()} EVEREST MOCK</div>
+            <div className="text-xs text-white/40">© {new Date().getFullYear()} VOCABLY MOCK</div>
           </div>
         </MountainScene>
       </div>

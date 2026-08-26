@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, Send, MapPin } from "lucide-react";
+import { Send, Globe, Mail } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { useI18n } from "@/i18n/i18n";
 import { CONTACT } from "@/data/demo";
@@ -26,43 +26,38 @@ export const Footer = () => {
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-sm text-white mb-4">{t("footer.everest")}</h4>
+            <h4 className="font-display text-sm text-white mb-4">{t("footer.brand")}</h4>
             <ul className="space-y-2.5 text-sm text-white/60">
-              <li>11x IELTS 9.0</li>
-              <li>{t("hero.badge3")}</li>
-              <li>24 000+ {t("hero.stat1")}</li>
-              <li>25+ {t("hero.stat3")}</li>
+              <li>{t("footer.f1")}</li>
+              <li>{t("footer.f2")}</li>
+              <li>{t("footer.f3")}</li>
+              <li>{t("footer.f4")}</li>
             </ul>
           </div>
           <div>
             <h4 className="font-display text-sm text-white mb-4">{t("footer.contact")}</h4>
             <ul className="space-y-3 text-sm text-white/70">
               <li>
-                <a href={CONTACT.phoneHref} className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
-                  <Phone className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.phone}
+                <a href={CONTACT.websiteHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <Globe className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.website}
                 </a>
               </li>
               <li>
-                <a href={CONTACT.telegram1Href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
-                  <Send className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.telegram1}
+                <a href={CONTACT.telegramHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <Send className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.telegram}
                 </a>
               </li>
               <li>
-                <a href={CONTACT.telegram2Href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
-                  <Send className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.telegram2}
-                </a>
-              </li>
-              <li>
-                <a href={CONTACT.mapHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
-                  <MapPin className="h-4 w-4 text-ev-gold shrink-0" /> {t("footer.addresses")}
+                <a href={CONTACT.emailHref} className="flex items-center gap-2.5 hover:text-ev-gold transition-colors">
+                  <Mail className="h-4 w-4 text-ev-gold shrink-0" /> {CONTACT.email}
                 </a>
               </li>
             </ul>
           </div>
         </div>
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/45">
-          <span>© {new Date().getFullYear()} EVEREST MOCK. {t("footer.rights")}</span>
-          <span className="font-semibold tracking-wide">Climb to your peak — ↑</span>
+          <span>© {new Date().getFullYear()} VOCABLY MOCK. {t("footer.rights")}</span>
+          <a href={CONTACT.websiteHref} target="_blank" rel="noopener noreferrer" className="font-semibold tracking-wide hover:text-ev-gold transition-colors">vocably.uz ↗</a>
         </div>
       </div>
     </footer>

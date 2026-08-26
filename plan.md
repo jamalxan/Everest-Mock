@@ -1,4 +1,4 @@
-# EVEREST MOCK — Development Plan (Frontend Prototype)
+# VOCABLY MOCK — Development Plan (formerly EVEREST MOCK; historical notes below predate the rebrand)
 
 ## 1) Objectives
 - Deliver a **premium, 3D-animated, trilingual (UZ/RU/EN)** IELTS mock platform **frontend prototype** rebranded as **EVEREST** (alpine/summit theme — “Climb to your peak”).

@@ -1,12 +1,11 @@
-// Demo / static data for the EVEREST MOCK prototype.
-// Persistence (DB, auth, AI grading) is deferred to a later approved phase.
+// Demo / static data for the Vocably Mock prototype.
+// Persistence (DB, auth) and AI grading are wired via the backend (see backend/exam.py, backend/ai_grading.py).
 
 export const LOCATIONS = [
-  "EVEREST Jahon Tillari",
-  "EVEREST Integro",
-  "EVEREST Yunusobod",
-  "EVEREST Sergeli",
-  "EVEREST Mirzo Ulug'bek",
+  "Vocably Mock — Chilonzor",
+  "Vocably Mock — Yunusobod",
+  "Vocably Mock — Sergeli",
+  "Vocably Mock — Mirzo Ulug'bek",
 ];
 
 export const LEVELS = ["A2 / Beginner", "B1 / Pre-Intermediate", "B2 / Intermediate", "C1 / Advanced", "5.0 - 5.5", "6.0 - 6.5", "7.0+"];
@@ -30,9 +29,9 @@ export const ONLINE_PLANS = [
 export const TESTIMONIALS = [
   {
     name: "Madina Karimova", band: "8.0", loc: "Yunusobod", rating: 5,
-    uz: "EVEREST Mock haqiqiy imtihondan farq qilmadi. Feedback folder tufayli zaif tomonlarimni aniq bildim.",
-    ru: "EVEREST Mock не отличался от настоящего экзамена. Благодаря фидбеку я точно понял свои слабые места.",
-    en: "EVEREST Mock felt exactly like the real exam. The feedback folder showed me exactly where to improve."
+    uz: "Vocably Mock haqiqiy imtihondan farq qilmadi. Batafsil AI feedback tufayli zaif tomonlarimni aniq bildim.",
+    ru: "Vocably Mock не отличался от настоящего экзамена. Благодаря подробному AI-фидбеку я точно понял свои слабые места.",
+    en: "Vocably Mock felt exactly like the real exam. The detailed AI feedback showed me exactly where to improve."
   },
   {
     name: "Jasur Toshmatov", band: "7.5", loc: "Sergeli", rating: 5,
@@ -41,21 +40,20 @@ export const TESTIMONIALS = [
     en: "I practiced endlessly with the online mocks. The AI feedback helped me a lot in Writing."
   },
   {
-    name: "Nilufar Ahmedova", band: "8.5", loc: "Jahon Tillari", rating: 5,
-    uz: "Jonli Speaking examiner bilan mashq qilish ishonchimni oshirdi. Cho'qqiga chiqdim!",
-    ru: "Практика с живым Speaking экзаменатором повысила мою уверенность. Я покорила вершину!",
-    en: "Practicing with a live Speaking examiner boosted my confidence. I reached the summit!"
+    name: "Nilufar Ahmedova", band: "8.5", loc: "Onlayn", rating: 5,
+    uz: "Speaking'ni yozib olib, AI'dan bir necha soniyada batafsil tahlil oldim. Ishonchim oshdi va maqsadli bandimga erishdim!",
+    ru: "Записала Speaking и через несколько секунд получила подробный анализ от AI. Уверенность выросла, и я достигла целевого балла!",
+    en: "I recorded my Speaking and got a detailed AI analysis within seconds. My confidence grew and I reached my target band!"
   },
 ];
 
 export const CONTACT = {
-  phone: "78 888 80 08",
-  phoneHref: "tel:+998788888008",
-  telegram1: "@everestofficial",
-  telegram1Href: "https://t.me/everestofficial",
-  telegram2: "@everest_learning_center",
-  telegram2Href: "https://t.me/everest_learning_center",
-  mapHref: "https://www.google.com/maps/search/EVEREST+Learning+Center+Tashkent",
+  telegram: "@vocably_uz",
+  telegramHref: "https://t.me/vocably_uz",
+  website: "vocably.uz",
+  websiteHref: "https://vocably.uz",
+  email: "support@vocably.uz",
+  emailHref: "mailto:support@vocably.uz",
 };
 
 // ---- Payment methods (Uzbekistan) ----
@@ -100,34 +98,47 @@ export function getSeatAvailability(location, date, shift) {
   return { total, taken, available, status };
 }
 
-// ---- Demo mock content (test interface) ----
+// ---- Demo mock content (test interface fallback — mirrors backend/content.py) ----
+const READING_HEADINGS = [
+  "A surprising discovery that changed scientific understanding",
+  "The remarkable scale of an insect-built structure",
+  "Applying nature's design to human buildings",
+];
+
 export const DEMO_MOCK = {
-  id: "mock-8",
+  id: "full-8",
   title: "Full Mock #8",
   type: "Academic",
   sections: {
     listening: {
-      audioLabel: "Section 1 — A conversation about a community center membership",
+      audioLabel: "Section 1 — A phone call about community centre membership",
+      audioScript: "Staff: Good afternoon, Riverside Community Centre, how can I help you? Caller: Hi, I would like to ask about becoming a member, please. Staff: Of course. We are open from six a.m. until nine p.m. on weekdays. Caller: And what about the membership fee? Staff: The annual fee for adults is sixty dollars, but students pay less. Caller: Good to know. Is the swimming pool open every day? Staff: Yes, except Wednesdays, when we close it for cleaning. Caller: And how many books can members borrow from the library? Staff: Members can borrow up to five items at a time, for two whole weeks. Caller: Perfect. Could I get the centre's postcode for our records? Staff: Yes, it's S W 1, 4 R T. Caller: Thank you so much! Staff: You're welcome, have a nice day.",
       questions: [
-        { id: "l1", text: "The community center is open until ______ on weekdays.", options: ["8 pm", "9 pm", "10 pm", "11 pm"], correct: 1 },
-        { id: "l2", text: "The annual membership fee for adults is ______.", options: ["$40", "$50", "$60", "$75"], correct: 2 },
-        { id: "l3", text: "The swimming pool is closed on ______.", options: ["Monday", "Wednesday", "Friday", "Sunday"], correct: 0 },
-        { id: "l4", text: "Members can borrow up to ______ items from the library.", options: ["three", "four", "five", "six"], correct: 2 },
+        { id: "l1", type: "gap", text: "The centre is open until ______ on weekdays.", correct: ["9 pm", "9pm", "nine pm", "9", "nine"] },
+        { id: "l2", type: "gap", text: "The annual membership fee for adults is $______.", correct: ["60", "sixty", "$60"] },
+        { id: "l3", type: "gap", text: "The swimming pool is closed on ______.", correct: ["wednesday", "wednesdays"] },
+        { id: "l4", type: "gap", text: "Members can borrow up to ______ items from the library.", correct: ["5", "five"] },
+        { id: "l5", type: "mcq", text: "How long can members keep a borrowed item?", options: ["One week", "Two weeks", "Three weeks", "One month"], correct: 1 },
+        { id: "l6", type: "gap", text: "The centre's postcode is ______.", correct: ["sw1 4rt", "sw14rt"] },
       ],
     },
     reading: {
       passageTitle: "The Architecture of Termite Mounds",
       passage: "Termite mounds are among the most remarkable structures built by any non-human species. Despite being constructed by insects only a few millimetres long, these towers can reach heights of several metres and remain standing for decades. The internal architecture of a mound is a sophisticated ventilation system. As the colony metabolises, it generates heat and carbon dioxide, which must be removed to keep conditions stable for the millions of termites within.\n\nScientists once believed that mounds worked like chimneys, with warm air rising and escaping through a hole at the top. However, more recent research has shown that many mounds are in fact closed at the top. Instead, the structure relies on daily temperature swings between day and night. During the day, the outer walls heat up, driving air upward through the outer channels; at night the process reverses. This oscillating flow gradually flushes stale air out and draws fresh air in, without any single permanent opening.\n\nEngineers have begun to study these structures for inspiration. Buildings modelled on termite ventilation can maintain comfortable internal temperatures while using a fraction of the energy required by conventional air conditioning. The principle is elegantly simple: rather than fighting the external climate, the design works with the natural rhythm of heating and cooling.",
+      headings: READING_HEADINGS,
       questions: [
-        { id: "r1", text: "What is the main function of a termite mound's internal architecture?", options: ["Storing food", "Ventilation and temperature control", "Protection from predators", "Water collection"], correct: 1 },
-        { id: "r2", text: "What did scientists originally believe about how mounds worked?", options: ["They worked like chimneys", "They were solid throughout", "They stored cold air underground", "They had no airflow"], correct: 0 },
-        { id: "r3", text: "According to recent research, many mounds are:", options: ["open at the top", "closed at the top", "open at the base", "made of metal"], correct: 1 },
-        { id: "r4", text: "What drives the airflow in many mounds?", options: ["Wind only", "A fan system", "Daily temperature swings", "Rainfall"], correct: 2 },
-        { id: "r5", text: "Why are engineers interested in termite mounds?", options: ["For decoration", "For energy-efficient ventilation ideas", "To study insects", "To build taller towers"], correct: 1 },
+        { id: "r1", type: "mcq", text: "What is the main function of a termite mound's internal architecture?", options: ["Storing food", "Ventilation and temperature control", "Protection from predators", "Water collection"], correct: 1 },
+        { id: "r2", type: "mcq", text: "What did scientists originally believe about how mounds worked?", options: ["They worked like chimneys", "They were solid throughout", "They stored cold air underground", "They had no airflow"], correct: 0 },
+        { id: "r3", type: "tfng", text: "All termite mounds have an opening at the top that lets warm air escape.", options: ["True", "False", "Not Given"], correct: 1 },
+        { id: "r4", type: "tfng", text: "Engineers have found no practical use for studying termite mounds.", options: ["True", "False", "Not Given"], correct: 1 },
+        { id: "r5", type: "gap", text: "Airflow in many mounds is driven by daily ______ swings between day and night.", correct: ["temperature", "temperature swings"] },
+        { id: "r6", type: "matching", text: "Which heading best fits Paragraph 1?", options: READING_HEADINGS, correct: 1 },
+        { id: "r7", type: "matching", text: "Which heading best fits Paragraph 2?", options: READING_HEADINGS, correct: 0 },
+        { id: "r8", type: "matching", text: "Which heading best fits Paragraph 3?", options: READING_HEADINGS, correct: 2 },
       ],
     },
     writing: {
-      task1: "The chart below shows the number of students who took the IELTS mock exam at EVEREST centers over six months. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+      task1: "The chart below shows the number of students who took the IELTS mock exam on Vocably Mock over six months. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
       task2: "Some people believe that practising under exam conditions is the best way to prepare for a test, while others think that relaxed, untimed study is more effective. Discuss both views and give your own opinion. Write at least 250 words.",
     },
     speaking: {
@@ -150,11 +161,10 @@ export const SECTION_META = {
 // ---- Dashboard demo ----
 export const DASH_STATS = { lastOverall: 6.0, growth: 1.0, mocksTaken: 7, streak: 5, targetBand: 7.5 };
 
+// Only mocks with real backend content are listed — every card here must
+// actually work end-to-end when started (no dead-end demo entries).
 export const AVAILABLE_MOCKS = [
   { id: "full-8", title: "Full Mock #8", type: "Academic", sections: 4, duration: "2h 45m" },
-  { id: "reading-set", title: "Reading Practice Set", type: "Academic", sections: 1, duration: "60m" },
-  { id: "writing-set", title: "Writing Practice Set", type: "Academic", sections: 1, duration: "60m" },
-  { id: "listening-set", title: "Listening Practice Set", type: "General", sections: 1, duration: "30m" },
 ];
 
 export const RECENT_RESULTS = [

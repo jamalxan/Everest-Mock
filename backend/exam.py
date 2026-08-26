@@ -19,15 +19,18 @@ works correctly without it.
 """
 import os
 import uuid
+import base64
+import asyncio
 import logging
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel
 
 import content
 import scoring
+import ai_grading
 
 logger = logging.getLogger(__name__)
 
@@ -146,12 +149,13 @@ def _public_state(doc: dict) -> dict:
         "audio": doc.get("audio", {}),
         "answers": doc.get("answers", {}),
         "essays": doc.get("essays", {}),
+        "speaking_recorded": {k: True for k in doc.get("speaking_audio", {}).keys()},
         "result": doc.get("result"),
     }
 
 
 # ---------------- scoring ----------------
-def _score(doc: dict) -> dict:
+async def _score(doc: dict) -> dict:
     mock_id = doc["mock_id"]
     answers = doc.get("answers", {})
     review = {}
@@ -161,27 +165,54 @@ def _score(doc: dict) -> dict:
         key = content.answer_key(mock_id, section)
         raw = 0
         sec_review = []
-        for qid, correct in key.items():
+        for qid, meta in key.items():
             given = answers.get(qid)
-            ok = given == correct
+            ok = scoring.check_answer(meta["type"], given, meta["correct"])
             if ok:
                 raw += 1
-            sec_review.append({"id": qid, "given": given, "correct": correct, "ok": ok})
+            sec_review.append({"id": qid, "given": given, "correct": meta["correct"], "ok": ok})
         band = scoring.listening_band(raw) if section == "listening" else scoring.reading_band(raw)
         section_bands[section] = band
         review[section] = {"raw": raw, "total": len(key), "band": band, "items": sec_review}
 
-    # Writing & Speaking are graded asynchronously (AI/manual) — pending for now.
-    section_bands["writing"] = None
-    section_bands["speaking"] = None
+    # Writing & Speaking are graded by Gemini AI against the official IELTS
+    # band descriptors. The three calls run concurrently to keep submit fast.
+    mock = content.get_mock(mock_id) or {}
+    writing_content = mock.get("sections", {}).get("writing", {})
+    essays = doc.get("essays", {})
+
+    speaking_content = mock.get("sections", {}).get("speaking", {})
+    speaking_audio = doc.get("speaking_audio", {})
+    speaking_parts = [
+        {
+            "label": part["label"],
+            "question": part["question"],
+            "audio_bytes": base64.b64decode(speaking_audio[part["id"]]["data"]) if part["id"] in speaking_audio else None,
+            "mime_type": speaking_audio.get(part["id"], {}).get("mime_type"),
+        }
+        for part in speaking_content.get("parts", [])
+    ]
+
+    task1_result, task2_result, speaking_result = await asyncio.gather(
+        ai_grading.grade_writing_task("Task 1", writing_content.get("task1", ""), essays.get("task1", "")),
+        ai_grading.grade_writing_task("Task 2", writing_content.get("task2", ""), essays.get("task2", "")),
+        ai_grading.grade_speaking(speaking_parts),
+    )
+    section_bands["writing"] = ai_grading.combine_writing_band(task1_result, task2_result)
+    review["writing"] = {"task1": task1_result, "task2": task2_result}
+
+    section_bands["speaking"] = speaking_result.get("band")
+    review["speaking"] = speaking_result
 
     overall = scoring.overall_band(section_bands)
+    grading_pending = [k for k in ("writing", "speaking") if section_bands.get(k) is None]
     return {
         "overall": overall,
         "sections": section_bands,
         "review": review,
         "graded_at": iso(now_utc()),
-        "grading_pending": ["writing", "speaking"],
+        "grading_pending": grading_pending,
+        "ai_configured": ai_grading.configured(),
     }
 
 
@@ -198,7 +229,7 @@ async def _finalize(session_id: str, reason: str) -> Optional[dict]:
         return existing.get("result") if existing else None
 
     doc.pop("_id", None)
-    result = _score(doc)
+    result = await _score(doc)
     await _db.exam_sessions.update_one(
         {"id": session_id},
         {"$set": {"result": result, "submitted_at": iso(now_utc()), "submit_reason": reason}},
@@ -342,6 +373,31 @@ async def audio_start(session_id: str, body: SectionIn):
     return {"started_at": iso(start_t), "offset": 0, "replays_blocked": False}
 
 
+MAX_AUDIO_BYTES = 8 * 1024 * 1024
+
+
+@router.post("/{session_id}/speaking/audio")
+async def upload_speaking_audio(session_id: str, part: str = Form(...), audio: UploadFile = File(...)):
+    """Store one recorded Speaking part's audio (base64 in Mongo) for later AI grading."""
+    doc = await _get_session(session_id)
+    if doc["status"] != "in_progress":
+        raise HTTPException(status_code=409, detail="exam_not_in_progress")
+    sec = doc["sections"].get("speaking", {})
+    if sec.get("ends_at") and _section_remaining(sec) == 0:
+        raise HTTPException(status_code=409, detail="section_time_over")
+    raw = await audio.read()
+    if not raw:
+        raise HTTPException(status_code=400, detail="empty_audio")
+    if len(raw) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="audio_too_large")
+    encoded = base64.b64encode(raw).decode("ascii")
+    await _db.exam_sessions.update_one(
+        {"id": session_id, "status": "in_progress"},
+        {"$set": {f"speaking_audio.{part}": {"data": encoded, "mime_type": audio.content_type or "audio/webm"}}},
+    )
+    return {"ok": True, "saved": part}
+
+
 @router.post("/{session_id}/submit")
 async def submit(session_id: str):
     """Idempotent manual submit."""
@@ -351,6 +407,18 @@ async def submit(session_id: str):
         # Was in progress with no error but no result — re-read.
         doc = await _get_session(session_id)
         result = doc.get("result")
+    return {"ok": True, "result": result}
+
+
+@router.post("/{session_id}/regrade")
+async def regrade(session_id: str):
+    """Re-run AI grading on an already-submitted session (e.g. after adding a
+    GEMINI_API_KEY, or retrying a transient failure)."""
+    doc = await _get_session(session_id)
+    if doc["status"] != "submitted":
+        raise HTTPException(status_code=409, detail="not_submitted")
+    result = await _score(doc)
+    await _db.exam_sessions.update_one({"id": session_id}, {"$set": {"result": result}})
     return {"ok": True, "result": result}
 
 

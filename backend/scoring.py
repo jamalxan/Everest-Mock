@@ -9,7 +9,7 @@ Overall band = average of the four section bands, rounded with the official
 IELTS half-band rule (.25 rounds up to .5, .75 rounds up to the next whole).
 """
 import math
-from typing import Optional
+from typing import Any, Optional
 
 # (min_raw, max_raw, band) — Academic Listening, out of 40
 LISTENING_TABLE = [
@@ -86,6 +86,18 @@ def round_overall(avg: float) -> float:
         return base + 0.5
     else:
         return float(base + 1)
+
+
+def check_answer(qtype: str, given: Any, correct: Any) -> bool:
+    """Type-aware answer comparison. mcq/tfng/matching are index equality;
+    gap is a case-insensitive, trimmed match against any accepted variant."""
+    if qtype == "gap":
+        if not isinstance(given, str) or not given.strip():
+            return False
+        norm = given.strip().lower()
+        variants = correct if isinstance(correct, list) else [correct]
+        return any(norm == str(v).strip().lower() for v in variants)
+    return given == correct
 
 
 def overall_band(section_bands: dict) -> Optional[float]:

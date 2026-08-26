@@ -43,8 +43,20 @@ function publicContent() {
 function answerKey(section) {
   const sec = DEMO_MOCK.sections[section] || {};
   const key = {};
-  (sec.questions || []).forEach((q) => { if (q.correct !== undefined) key[q.id] = q.correct; });
+  (sec.questions || []).forEach((q) => { if (q.correct !== undefined) key[q.id] = { type: q.type || "mcq", correct: q.correct }; });
   return key;
+}
+
+// Mirrors backend/scoring.py::check_answer — gap is a case-insensitive,
+// trimmed match against any accepted variant; everything else is index equality.
+function checkAnswer(type, given, correct) {
+  if (type === "gap") {
+    if (typeof given !== "string" || !given.trim()) return false;
+    const norm = given.trim().toLowerCase();
+    const variants = Array.isArray(correct) ? correct : [correct];
+    return variants.some((v) => String(v).trim().toLowerCase() === norm);
+  }
+  return given === correct;
 }
 
 function sectionOfQuestion(qid) {
@@ -82,11 +94,11 @@ function score(s) {
     const key = answerKey(section);
     let raw = 0;
     const items = [];
-    for (const [qid, correct] of Object.entries(key)) {
+    for (const [qid, meta] of Object.entries(key)) {
       const given = s.answers[qid];
-      const ok = given === correct;
+      const ok = checkAnswer(meta.type, given, meta.correct);
       if (ok) raw += 1;
-      items.push({ id: qid, given: given ?? null, correct, ok });
+      items.push({ id: qid, given: given ?? null, correct: meta.correct, ok });
     }
     const band = section === "listening" ? lookup(L_TABLE, raw) : lookup(R_TABLE, raw);
     bands[section] = band;
@@ -193,4 +205,15 @@ export function clearLocalExam() {
   try { localStorage.removeItem(KEY); } catch { /* noop */ }
 }
 
-export const localExam = { start, state, startSection, saveAnswer, saveEssay, audioStart, submit, isLocal: true };
+// No backend in demo mode — audio can't be sent anywhere for AI grading, but we
+// still resolve so the recording UI doesn't treat this as an error.
+async function uploadSpeakingAudio() {
+  return { ok: true, saved: null, local: true };
+}
+
+async function regrade() {
+  const s = load();
+  return { ok: true, result: s?.result || null };
+}
+
+export const localExam = { start, state, startSection, saveAnswer, saveEssay, audioStart, uploadSpeakingAudio, submit, regrade, isLocal: true };
